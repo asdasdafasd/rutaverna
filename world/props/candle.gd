@@ -1,4 +1,4 @@
-class_name Свеча
+class_name Candle
 extends Interactable
 ## A table candle the player can light or snuff.
 ##
@@ -18,7 +18,7 @@ var is_lit: bool = true
 
 var _flicker_phase: float = 0.0
 
-@onready var _candle_light: OmniLight3D = %СвечаLight
+@onready var _candle_light: OmniLight3D = %CandleLight
 @onready var _flame_mesh: MeshInstance3D = %Flame
 
 
@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 
 
 func get_prompt_text() -> String:
-	var verb: String = "Snuff" if is_lit else "Зажечь"
+	var verb: String = "Погасить" if is_lit else "Зажечь"
 	return "%s — %s" % [verb, display_name]
 
 

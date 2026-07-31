@@ -46,8 +46,10 @@ const STEP_TEXTS: Dictionary[Step, String] = {
 	Step.LOOK: "Осматривайся мышью. V переключает вид от третьего лица.",
 	Step.INTERACT: "Наведи прицел на свечу, дверь или очаг и нажми E.",
 	Step.SERVICE:
+	(
 		"Гости сами садятся и заказывают; персонал разливает и носит. "
-		+ "Дождись, пока один заказ дойдёт до стола.",
+		+ "Дождись, пока один заказ дойдёт до стола."
+	),
 	Step.LEDGER: "Нажми Tab — откроется Книга хозяина: цены, запасы, монеты.",
 	Step.DONE: "Вся наука: держи их тёплыми, сытыми и мирными.",
 }
@@ -79,9 +81,7 @@ func _ready() -> void:
 ## Starts immediately, or after the intro's last beat when one is playing.
 func _wait_for_intro() -> void:
 	var intro: IntroSequence = null
-	var intro_nodes: Array[Node] = get_tree().get_nodes_in_group(
-		IntroSequence.INTRO_GROUP
-	)
+	var intro_nodes: Array[Node] = get_tree().get_nodes_in_group(IntroSequence.INTRO_GROUP)
 	if not intro_nodes.is_empty():
 		intro = intro_nodes[0] as IntroSequence
 	if intro != null and intro.is_playing:
@@ -141,7 +141,7 @@ func _advance() -> void:
 		return
 	# Play a satisfying chime for completing a tutorial step (Requirement 11)
 	AudioManager.play_cue(&"event_ping", -6.0)
-	
+
 	_step = (_step + 1) as Step
 	if _step == Step.DONE:
 		_show_step()
@@ -154,7 +154,9 @@ func _advance() -> void:
 func _show_step() -> void:
 	_title_label.text = StringUtils.secret_translate(STEP_TITLES[_step])
 	_text_label.text = StringUtils.secret_translate(STEP_TEXTS[_step])
-	_hint_label.text = "" if _step == Step.DONE else StringUtils.secret_translate("H — пропустить обучение")
+	_hint_label.text = (
+		"" if _step == Step.DONE else StringUtils.secret_translate("H — пропустить обучение")
+	)
 
 
 func _finish(mark: bool) -> void:

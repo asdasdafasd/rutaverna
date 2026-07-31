@@ -1,4 +1,4 @@
-class_name TavernДверь
+class_name TavernDoor
 extends Interactable
 ## A hinged door the player can open and close.
 ##

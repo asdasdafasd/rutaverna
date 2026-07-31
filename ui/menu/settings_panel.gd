@@ -56,10 +56,10 @@ func _input(event: InputEvent) -> void:
 
 func _toggle_secret_language() -> void:
 	_showing_secret_menu = true
-	
+
 	# Play high-impact dramatic tension cue
 	AudioManager.play_cue(&"tension_sting", -2.0)
-	
+
 	# Rebuild controls dynamically to show the secret language menu
 	_build_controls()
 
@@ -77,39 +77,61 @@ func _build_controls() -> void:
 	_add_section(StringUtils.secret_translate("Мышь и камера"))
 	_add_slider(
 		StringUtils.secret_translate("Чувствительность"),
-		SettingsManager.MIN_MOUSE_SENSITIVITY, SettingsManager.MAX_MOUSE_SENSITIVITY,
-		0.005, SettingsManager.mouse_sensitivity,
+		SettingsManager.MIN_MOUSE_SENSITIVITY,
+		SettingsManager.MAX_MOUSE_SENSITIVITY,
+		0.005,
+		SettingsManager.mouse_sensitivity,
 		func(value: float) -> void: SettingsManager.mouse_sensitivity = value
 	)
 	_add_slider(
 		StringUtils.secret_translate("Поле зрения"),
-		SettingsManager.MIN_FIELD_OF_VIEW, SettingsManager.MAX_FIELD_OF_VIEW,
-		1.0, SettingsManager.field_of_view,
+		SettingsManager.MIN_FIELD_OF_VIEW,
+		SettingsManager.MAX_FIELD_OF_VIEW,
+		1.0,
+		SettingsManager.field_of_view,
 		func(value: float) -> void: SettingsManager.field_of_view = value
 	)
 	_add_toggle(
-		StringUtils.secret_translate("Инверсия оси Y"), SettingsManager.invert_y,
+		StringUtils.secret_translate("Инверсия оси Y"),
+		SettingsManager.invert_y,
 		func(pressed: bool) -> void: SettingsManager.invert_y = pressed
 	)
 	_add_toggle(
-		StringUtils.secret_translate("Покачивание камеры"), SettingsManager.view_bob_enabled,
+		StringUtils.secret_translate("Покачивание камеры"),
+		SettingsManager.view_bob_enabled,
 		func(pressed: bool) -> void: SettingsManager.view_bob_enabled = pressed
 	)
 	_add_section(StringUtils.secret_translate("Звук"))
 	_add_slider(
-		StringUtils.secret_translate("Общая громкость"), 0.0, 1.0, 0.05, SettingsManager.master_volume,
+		StringUtils.secret_translate("Общая громкость"),
+		0.0,
+		1.0,
+		0.05,
+		SettingsManager.master_volume,
 		func(value: float) -> void: SettingsManager.master_volume = value
 	)
 	_add_slider(
-		StringUtils.secret_translate("Музыка"), 0.0, 1.0, 0.05, SettingsManager.music_volume,
+		StringUtils.secret_translate("Музыка"),
+		0.0,
+		1.0,
+		0.05,
+		SettingsManager.music_volume,
 		func(value: float) -> void: SettingsManager.music_volume = value
 	)
 	_add_slider(
-		StringUtils.secret_translate("Атмосфера"), 0.0, 1.0, 0.05, SettingsManager.ambient_volume,
+		StringUtils.secret_translate("Атмосфера"),
+		0.0,
+		1.0,
+		0.05,
+		SettingsManager.ambient_volume,
 		func(value: float) -> void: SettingsManager.ambient_volume = value
 	)
 	_add_slider(
-		StringUtils.secret_translate("Эффекты"), 0.0, 1.0, 0.05, SettingsManager.sfx_volume,
+		StringUtils.secret_translate("Эффекты"),
+		0.0,
+		1.0,
+		0.05,
+		SettingsManager.sfx_volume,
 		func(value: float) -> void: SettingsManager.sfx_volume = value
 	)
 
@@ -118,17 +140,19 @@ func _build_controls() -> void:
 	back.text = StringUtils.secret_translate("Назад")
 	back.custom_minimum_size = Vector2(0, 42)
 	back.pressed.connect(_on_back_pressed)
-	
+
 	# Premium visual/audio hover effects (Requirement 5)
 	back.pivot_offset = Vector2(236, 21)
-	back.mouse_entered.connect(func() -> void:
-		AudioManager.play_cue(&"ui_click", -14.0)
-		var tween: Tween = back.create_tween()
-		tween.tween_property(back, "scale", Vector2(1.05, 1.05), 0.1)
+	back.mouse_entered.connect(
+		func() -> void:
+			AudioManager.play_cue(&"ui_click", -14.0)
+			var tween: Tween = back.create_tween()
+			tween.tween_property(back, "scale", Vector2(1.05, 1.05), 0.1)
 	)
-	back.mouse_exited.connect(func() -> void:
-		var tween: Tween = back.create_tween()
-		tween.tween_property(back, "scale", Vector2(1.0, 1.0), 0.12)
+	back.mouse_exited.connect(
+		func() -> void:
+			var tween: Tween = back.create_tween()
+			tween.tween_property(back, "scale", Vector2(1.0, 1.0), 0.12)
 	)
 
 	_column.add_child(back)
@@ -137,32 +161,35 @@ func _build_controls() -> void:
 func _build_secret_menu() -> void:
 	_add_title(StringUtils.secret_translate("Шифровальный отсек"))
 	_add_section(StringUtils.secret_translate("Выберите секретный язык:"))
-	
+
 	_add_language_button("Оригинальный язык (изначальный)", SettingsManager.SecretLanguage.ORIGINAL)
 	_add_language_button("Русский 18+ (аморальный)", SettingsManager.SecretLanguage.RU_18)
 	_add_language_button("Муринский (мелстройность)", SettingsManager.SecretLanguage.MURINSKY)
 	_add_language_button("Еврейский (масонский)", SettingsManager.SecretLanguage.JEWISH)
 	_add_language_button("Ровный (пацанский)", SettingsManager.SecretLanguage.ROVNY)
-	
+
 	var back: Button = Button.new()
 	back.name = "BackToSettingsButton"
 	back.text = StringUtils.secret_translate("Назад в настройки")
 	back.custom_minimum_size = Vector2(0, 42)
-	back.pressed.connect(func() -> void:
-		_showing_secret_menu = false
-		_build_controls()
+	back.pressed.connect(
+		func() -> void:
+			_showing_secret_menu = false
+			_build_controls()
 	)
-	
+
 	# Premium hover effects for Back
 	back.pivot_offset = Vector2(236, 21)
-	back.mouse_entered.connect(func() -> void:
-		AudioManager.play_cue(&"ui_click", -14.0)
-		var tween: Tween = back.create_tween()
-		tween.tween_property(back, "scale", Vector2(1.05, 1.05), 0.1)
+	back.mouse_entered.connect(
+		func() -> void:
+			AudioManager.play_cue(&"ui_click", -14.0)
+			var tween: Tween = back.create_tween()
+			tween.tween_property(back, "scale", Vector2(1.05, 1.05), 0.1)
 	)
-	back.mouse_exited.connect(func() -> void:
-		var tween: Tween = back.create_tween()
-		tween.tween_property(back, "scale", Vector2(1.0, 1.0), 0.12)
+	back.mouse_exited.connect(
+		func() -> void:
+			var tween: Tween = back.create_tween()
+			tween.tween_property(back, "scale", Vector2(1.0, 1.0), 0.12)
 	)
 	_column.add_child(back)
 
@@ -172,48 +199,51 @@ func _add_language_button(label_text: String, lang_id: int) -> void:
 	button.text = label_text
 	button.custom_minimum_size = Vector2(0, 40)
 	button.add_theme_font_size_override("font_size", 16)
-	
+
 	# Highlight active language
 	if SettingsManager.secret_language == lang_id:
 		button.add_theme_color_override("font_color", ACCENT_COLOR)
 		button.text = "★ " + label_text
-	
-	button.pressed.connect(func() -> void:
-		AudioManager.play_cue(&"ui_click", -8.0)
-		SettingsManager.secret_language = lang_id
-		
-		# Post funny notification depending on chosen language
-		var notification_text: String = ""
-		match lang_id:
-			SettingsManager.SecretLanguage.ORIGINAL:
-				notification_text = "Язык изменен на Оригинальный."
-			SettingsManager.SecretLanguage.RU_18:
-				notification_text = "Секретный режим активирован: Русский 18+! Готовься к пи***цу."
-			SettingsManager.SecretLanguage.MURINSKY:
-				notification_text = "начинаем наше лудо-приключение ч: кочность зашкаливает!"
-			SettingsManager.SecretLanguage.JEWISH:
-				notification_text = "Ой вей! Масонский гешефт одобрен Синедрионом."
-			SettingsManager.SecretLanguage.ROVNY:
-				notification_text = "Внатуре, коч братан, теперь базарим по-ровному, без х**ни."
-		
-		EventBus.post_notification(notification_text)
-		
-		# Rebuild menu to show current selection
-		_build_controls()
+
+	button.pressed.connect(
+		func() -> void:
+			AudioManager.play_cue(&"ui_click", -8.0)
+			SettingsManager.secret_language = lang_id
+
+			# Post funny notification depending on chosen language
+			var notification_text: String = ""
+			match lang_id:
+				SettingsManager.SecretLanguage.ORIGINAL:
+					notification_text = "Язык изменен на Оригинальный."
+				SettingsManager.SecretLanguage.RU_18:
+					notification_text = "Секретный режим активирован: Русский 18+! Готовься к пи***цу."
+				SettingsManager.SecretLanguage.MURINSKY:
+					notification_text = "начинаем наше лудо-приключение ч: кочность зашкаливает!"
+				SettingsManager.SecretLanguage.JEWISH:
+					notification_text = "Ой вей! Масонский гешефт одобрен Синедрионом."
+				SettingsManager.SecretLanguage.ROVNY:
+					notification_text = "Внатуре, коч братан, теперь базарим по-ровному, без х**ни."
+
+			EventBus.post_notification(notification_text)
+
+			# Rebuild menu to show current selection
+			_build_controls()
 	)
-	
+
 	# Premium visual/audio hover effects
 	button.pivot_offset = Vector2(236, 20)
-	button.mouse_entered.connect(func() -> void:
-		AudioManager.play_cue(&"ui_click", -14.0)
-		var tween: Tween = button.create_tween()
-		tween.tween_property(button, "scale", Vector2(1.05, 1.05), 0.1)
+	button.mouse_entered.connect(
+		func() -> void:
+			AudioManager.play_cue(&"ui_click", -14.0)
+			var tween: Tween = button.create_tween()
+			tween.tween_property(button, "scale", Vector2(1.05, 1.05), 0.1)
 	)
-	button.mouse_exited.connect(func() -> void:
-		var tween: Tween = button.create_tween()
-		tween.tween_property(button, "scale", Vector2(1.0, 1.0), 0.12)
+	button.mouse_exited.connect(
+		func() -> void:
+			var tween: Tween = button.create_tween()
+			tween.tween_property(button, "scale", Vector2(1.0, 1.0), 0.12)
 	)
-	
+
 	_column.add_child(button)
 
 
@@ -240,8 +270,12 @@ func _add_section(text: String) -> void:
 
 
 func _add_slider(
-	label_text: String, min_value: float, max_value: float,
-	step: float, initial: float, on_change: Callable
+	label_text: String,
+	min_value: float,
+	max_value: float,
+	step: float,
+	initial: float,
+	on_change: Callable
 ) -> void:
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)

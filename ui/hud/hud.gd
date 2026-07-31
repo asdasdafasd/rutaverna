@@ -45,7 +45,7 @@ func _ready() -> void:
 	_clock_label.text = TimeManager.clock_text()
 	_funds_label.text = StringUtils.format_coins(GameManager.funds_copper)
 	_on_tension_changed(TensionManager.tension)
-	
+
 	# Dynamic creation of Reputation label (Requirement 5)
 	var rows: VBoxContainer = $Root/TopLeftPanel/Rows
 	_reputation_label = Label.new()
@@ -73,7 +73,7 @@ func _on_focus_changed(interactable: Interactable) -> void:
 ## (e.g. a door's verb flips from Open to Close without refocusing).
 func _on_interaction_performed(interactable: Interactable, _actor: Node3D) -> void:
 	if interactable == _focused_interactable and interactable != null:
-		_prompt_label.text = "[E] %s" % interactable.get_prompt_text()
+		_prompt_label.text = "[E] %s" % StringUtils.secret_translate(interactable.get_prompt_text())
 
 
 func _on_carry_state_changed(prop: CarryableProp, is_carried: bool) -> void:

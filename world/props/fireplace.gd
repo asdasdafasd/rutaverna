@@ -1,4 +1,4 @@
-class_name Камин
+class_name Fireplace
 extends Interactable
 ## The tavern hearth: an interactable fire that can be stoked.
 ##

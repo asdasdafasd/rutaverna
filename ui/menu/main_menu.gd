@@ -172,7 +172,7 @@ func _add_button(text: String, handler: Callable) -> void:
 	button.custom_minimum_size = Vector2(0, 44)
 	button.add_theme_font_size_override("font_size", 18)
 	button.pressed.connect(handler)
-	
+
 	# Premium visual/audio hover effects (Requirement 5)
 	button.pivot_offset = Vector2(200, 22)
 	button.mouse_entered.connect(func() -> void:
