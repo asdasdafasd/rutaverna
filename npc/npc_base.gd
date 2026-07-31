@@ -27,6 +27,16 @@ const SPEECH_HEIGHT_MARGIN: float = 0.45
 const AVOIDANCE_RADIUS: float = 0.4
 const NAV_SAMPLE_MAX_DISTANCE: float = 2.0
 
+## Below this world Y an NPC is considered to have fallen through the map
+## (a physics glitch, a bad navmesh edge, etc.) and is snapped back to a
+## known-safe point in the main hall rather than being left to fall forever
+## in the void, invisible and permanently stuck.
+const FALL_RECOVERY_Y: float = -12.0
+
+## Center of the main hall floor: always clear of furniture and well above
+## both the ground floor and the cellar, used as the default recovery spot.
+const FALL_RECOVERY_POINT: Vector3 = Vector3(0.0, 0.1, 0.0)
+
 ## Movement profile and identity, set by the spawner before add_child.
 var race: RaceData = null
 
@@ -62,6 +72,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if is_sitting:
 		return
+	if _check_fall_recovery():
+		return
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
 	var desired_velocity: Vector3 = Vector3.ZERO
@@ -81,6 +93,29 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if _has_navigation_target and _navigation_agent.is_navigation_finished():
 		_finish_navigation()
+
+
+## Safety net for falling out of the navigable world. The default recovery
+## just teleports back to a safe hall point and cancels any in-flight
+## navigation so the next think tick re-decides what to do; subclasses that
+## need to also release a claimed seat or drop a delivery order should call
+## [method NPCBase._check_fall_recovery]'s result and extend it (see
+## [PatronNPC] and [StaffNPC]). Returns true when a recovery happened, so
+## callers can skip the rest of the physics step for this frame.
+func _check_fall_recovery() -> bool:
+	if global_position.y >= FALL_RECOVERY_Y:
+		return false
+	stop_navigation()
+	velocity = Vector3.ZERO
+	global_position = FALL_RECOVERY_POINT
+	_on_fall_recovered()
+	return true
+
+
+## Override point: subclass cleanup after an emergency fall-recovery
+## teleport (releasing a claimed seat, cancelling an order, etc.).
+func _on_fall_recovered() -> void:
+	pass
 
 
 ## Meters per second; subclasses may modulate (e.g. angry patrons stride).

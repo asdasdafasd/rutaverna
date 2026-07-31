@@ -33,10 +33,16 @@ var _npcs_in_doorway: int = 0
 var _auto_opened: bool = false
 var _auto_close_timer: Timer = null
 
+## Physical collision layer while closed, restored once the door fully
+## settles shut again. Saved here instead of hardcoded so the scene's own
+## layer configuration (world + interactable) keeps working unchanged.
+var _solid_collision_layer: int = 0
+
 
 func _ready() -> void:
 	super()
 	_closed_yaw = rotation.y
+	_solid_collision_layer = collision_layer
 	_build_npc_sensor()
 
 
@@ -53,17 +59,39 @@ func interact(_actor: Node3D) -> void:
 
 
 ## Swings the door to the opposite state.
+##
+## Physical collision is dropped the instant the door starts opening and
+## only restored once it has fully swung back shut. This is deliberate: the
+## previous behavior kept the closed collision box active for the whole
+## [member swing_seconds] animation, so any NPC whose walk speed covered the
+## doorway's sensor-to-panel distance in less time than the swing took would
+## physically collide with the still-closing door and permanently wedge in
+## the ENTERING state (the navmesh has no idea the door exists, so nothing
+## ever routes around it) — the exact cause of patrons piling up outside.
+## Disabling collision during the whole open/opening window removes that
+## race condition entirely instead of just tuning the timing closer.
 func toggle() -> void:
 	is_open = not is_open
 	var target_yaw: float = _closed_yaw
 	if is_open:
 		target_yaw += deg_to_rad(open_angle_degrees)
+		collision_layer = 0
 	if _swing_tween != null:
 		_swing_tween.kill()
 	_swing_tween = create_tween()
 	_swing_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	_swing_tween.tween_property(self, "rotation:y", target_yaw, swing_seconds)
+	if not is_open:
+		_swing_tween.tween_callback(_restore_collision_if_still_closed)
 	state_toggled.emit(is_open)
+
+
+## Re-enables solid collision only if nothing re-opened the door while it
+## was mid-swing back shut (a rapid re-trigger during the closing animation
+## must not leave collision permanently off).
+func _restore_collision_if_still_closed() -> void:
+	if not is_open:
+		collision_layer = _solid_collision_layer
 
 
 # --- NPC auto-opening ---------------------------------------------------------

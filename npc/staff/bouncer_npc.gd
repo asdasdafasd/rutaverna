@@ -78,3 +78,10 @@ func _brawl_point() -> Vector3:
 func _clear_targets() -> void:
 	_target_a = null
 	_target_b = null
+
+
+## Fall-recovery: forget whichever brawl was being chased before rejoining
+## the base staff recovery (return to duty post).
+func _on_fall_recovered() -> void:
+	_clear_targets()
+	super()

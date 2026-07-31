@@ -60,6 +60,11 @@ const PORCH_STEP_HEIGHT: float = 0.2
 const GROUND_Y_TOP: float = -0.4
 const GROUND_EXTENT: float = 25.0
 
+## Invisible perimeter wall around the whole playable exterior, stopping the
+## player from walking off the world into the void.
+const BOUNDARY_WALL_HEIGHT: float = 12.0
+const BOUNDARY_WALL_THICKNESS: float = 1.0
+
 var _material_wood_floor: Material = preload("res://assets/materials/wood_floor.tres")
 var _material_wood_dark: Material = preload("res://assets/materials/wood_dark.tres")
 var _material_wood_mid: Material = preload("res://assets/materials/wood_mid.tres")
@@ -106,6 +111,7 @@ func _ready() -> void:
 	_build_beams_and_columns()
 	_build_porch()
 	_build_exterior_ground()
+	_build_boundary_walls()
 
 
 # --- Floors ------------------------------------------------------------------
@@ -396,6 +402,40 @@ func _build_exterior_ground() -> void:
 		Vector2(GROUND_EXTENT, building_max.y),
 		ground_bottom,
 		GROUND_Y_TOP,
+		_material_stone_dark
+	)
+
+
+## Invisible walls ringing the exterior ground so the player cannot walk
+## off the edge of the world. Purely a physical backstop; the fall-recovery
+## safety net in [Tavern] (see [code]world/tavern/tavern.gd[/code]) covers
+## anyone who still finds a way underneath the floor.
+func _build_boundary_walls() -> void:
+	var half_thickness: float = BOUNDARY_WALL_THICKNESS * 0.5
+	var wall_center_y: float = GROUND_Y_TOP + BOUNDARY_WALL_HEIGHT * 0.5
+	var span: float = GROUND_EXTENT * 2.0 + BOUNDARY_WALL_THICKNESS
+	_add_box(
+		"BoundaryNorth",
+		Vector3(span, BOUNDARY_WALL_HEIGHT, BOUNDARY_WALL_THICKNESS),
+		Vector3(0.0, wall_center_y, -GROUND_EXTENT - half_thickness),
+		_material_stone_dark
+	)
+	_add_box(
+		"BoundarySouth",
+		Vector3(span, BOUNDARY_WALL_HEIGHT, BOUNDARY_WALL_THICKNESS),
+		Vector3(0.0, wall_center_y, GROUND_EXTENT + half_thickness),
+		_material_stone_dark
+	)
+	_add_box(
+		"BoundaryWest",
+		Vector3(BOUNDARY_WALL_THICKNESS, BOUNDARY_WALL_HEIGHT, span),
+		Vector3(-GROUND_EXTENT - half_thickness, wall_center_y, 0.0),
+		_material_stone_dark
+	)
+	_add_box(
+		"BoundaryEast",
+		Vector3(BOUNDARY_WALL_THICKNESS, BOUNDARY_WALL_HEIGHT, span),
+		Vector3(GROUND_EXTENT + half_thickness, wall_center_y, 0.0),
 		_material_stone_dark
 	)
 

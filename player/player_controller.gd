@@ -42,6 +42,13 @@ const FOV_DECAY: float = 8.0
 const VIEW_BOB_FREQUENCY: float = 9.0
 const VIEW_BOB_AMPLITUDE: float = 0.035
 
+## Below this world Y the player is considered to have fallen out of the
+## playable space (through a floor gap, a physics glitch, etc.) and is
+## teleported back to the game's canonical spawn point. The cellar floor
+## sits at Y = -3.0, so this leaves a wide safety margin below any
+## legitimate standing surface.
+const FALL_RECOVERY_Y: float = -12.0
+
 var is_first_person: bool = true
 var is_crouching: bool = false
 var is_sprinting: bool = false
@@ -102,7 +109,19 @@ func _physics_process(delta: float) -> void:
 	_try_consume_jump()
 	_apply_horizontal_movement(delta)
 	move_and_slide()
+	_check_fall_recovery()
 	_update_camera(delta)
+
+
+## Safety net for falling out of the world (map gaps, physics glitches):
+## teleports back to the save-defined spawn point and zeroes velocity so the
+## player does not immediately fall through again.
+func _check_fall_recovery() -> void:
+	if global_position.y >= FALL_RECOVERY_Y:
+		return
+	global_position = SaveManager.NEW_GAME_PLAYER_SPAWN
+	velocity = Vector3.ZERO
+	EventBus.post_notification("Кажется, вы провалились сквозь пол... Возвращаем вас в зал.")
 
 
 ## Carry hook used by [CarryableProp.interact]. Returns true on success.

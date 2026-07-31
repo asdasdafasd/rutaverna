@@ -630,6 +630,24 @@ func _set_state(new_state: State) -> void:
 	state_changed.emit(state)
 
 
+## Fall-recovery: a patron who somehow ended up under the map is treated as
+## if the seat vanished — release whatever they held, cancel any pending
+## order (returning its stock), and calmly walk out from the safe recovery
+## point instead of vanishing without paying or leaving stock forever
+## reserved. Seated patrons never reach this (their think loop is fully
+## suspended and skips the fall check), so no seated-state cleanup is
+## needed here.
+func _on_fall_recovered() -> void:
+	if state == State.FIGHTING:
+		_brawl_opponent = null
+	_release_seat()
+	if active_order != null and active_order.is_active():
+		active_order.status = PatronOrder.Status.CANCELLED
+		InventoryManager.return_unit(active_order.item_id)
+		active_order = null
+	_begin_leaving(false)
+
+
 func _release_seat() -> void:
 	if claimed_seat == null:
 		return

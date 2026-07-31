@@ -92,3 +92,12 @@ func _set_working(working: bool) -> void:
 		return
 	is_working = working
 	work_state_changed.emit(is_working)
+
+
+## Fall-recovery: drop whatever task is in progress and head back to the
+## first duty post so the employee resumes normal work instead of being
+## left idle in limbo at the emergency recovery point.
+func _on_fall_recovered() -> void:
+	_set_working(false)
+	if not duty_posts.is_empty():
+		navigate_to(duty_posts[0])

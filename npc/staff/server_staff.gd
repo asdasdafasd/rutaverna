@@ -86,9 +86,25 @@ func _deliver() -> void:
 
 
 func _abort_task() -> void:
+	if _current_order != null and _current_order.is_active():
+		_current_order.status = PatronOrder.Status.CANCELLED
+		InventoryManager.return_unit(_current_order.item_id)
 	_current_order = null
 	stop_navigation()
 	_finish_work()
+
+
+## Fall-recovery: cancel whatever was on the way to a table (returning the
+## reserved stock unit) before rejoining the base staff recovery, which
+## sends the server back to its first duty post.
+func _on_fall_recovered() -> void:
+	while not _order_queue.is_empty():
+		var queued: PatronOrder = _order_queue.pop_front()
+		if queued.is_active():
+			queued.status = PatronOrder.Status.CANCELLED
+			InventoryManager.return_unit(queued.item_id)
+	_abort_task()
+	super()
 
 
 func _order_valid(order: PatronOrder) -> bool:
