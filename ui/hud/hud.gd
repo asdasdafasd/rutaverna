@@ -12,6 +12,7 @@ const TENSION_COLORS: Array[Color] = [
 
 var _notification_tween: Tween = null
 var _focused_interactable: Interactable = null
+var _reputation_label: Label = null
 ## Cached per-level fill styles so tension ticks never allocate.
 var _tension_styles: Array[StyleBoxFlat] = []
 var _tension_level_shown: int = -1
@@ -44,6 +45,18 @@ func _ready() -> void:
 	_clock_label.text = TimeManager.clock_text()
 	_funds_label.text = StringUtils.format_coins(GameManager.funds_copper)
 	_on_tension_changed(TensionManager.tension)
+	
+	# Dynamic creation of Reputation label (Requirement 5)
+	var rows: VBoxContainer = $Root/TopLeftPanel/Rows
+	_reputation_label = Label.new()
+	_reputation_label.name = "ReputationLabel"
+	_reputation_label.add_theme_color_override("font_color", Color(0.55, 0.8, 0.45))
+	_reputation_label.add_theme_font_size_override("font_size", 14)
+	_reputation_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	_reputation_label.add_theme_constant_override("outline_size", 3)
+	rows.add_child(_reputation_label)
+	ReputationManager.reputation_changed.connect(_on_reputation_changed)
+	_update_reputation_display()
 
 
 func _on_focus_changed(interactable: Interactable) -> void:
@@ -52,7 +65,7 @@ func _on_focus_changed(interactable: Interactable) -> void:
 		_prompt_label.text = ""
 		_crosshair.modulate = CROSSHAIR_IDLE_COLOR
 	else:
-		_prompt_label.text = "[E] %s" % interactable.get_prompt_text()
+		_prompt_label.text = "[E] %s" % StringUtils.secret_translate(interactable.get_prompt_text())
 		_crosshair.modulate = CROSSHAIR_FOCUS_COLOR
 
 
@@ -65,13 +78,13 @@ func _on_interaction_performed(interactable: Interactable, _actor: Node3D) -> vo
 
 func _on_carry_state_changed(prop: CarryableProp, is_carried: bool) -> void:
 	if is_carried:
-		_prompt_label.text = "[Q] Бросить — %s" % prop.display_name
+		_prompt_label.text = "[Q] Бросить — %s" % StringUtils.secret_translate(prop.display_name)
 	else:
 		_prompt_label.text = ""
 
 
 func _on_notification_posted(text: String) -> void:
-	_notification_label.text = text
+	_notification_label.text = StringUtils.secret_translate(text)
 	if _notification_tween != null:
 		_notification_tween.kill()
 	_notification_label.modulate.a = 1.0
@@ -118,3 +131,12 @@ func _on_tension_critical() -> void:
 
 func _on_game_state_changed(new_state: int) -> void:
 	_crosshair.visible = new_state == GameManager.State.PLAYING
+
+
+func _on_reputation_changed(_race_id: StringName, _value: float) -> void:
+	_update_reputation_display()
+
+
+func _update_reputation_display() -> void:
+	if _reputation_label != null:
+		_reputation_label.text = StringUtils.secret_translate("Репутация: %d%%" % int(ReputationManager.overall()))

@@ -84,7 +84,7 @@ func open_for(character: StoryCharacterNPC) -> void:
 	TimeManager.clock_paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root.visible = true
-	_name_label.text = character.npc_name
+	_name_label.text = StringUtils.secret_translate(character.npc_name)
 	_page_index = -1
 	if _pages.is_empty():
 		_show_choice()
@@ -95,14 +95,14 @@ func open_for(character: StoryCharacterNPC) -> void:
 func _advance_page() -> void:
 	_page_index += 1
 	if _page_index < _pages.size():
-		_text_label.text = _pages[_page_index]
+		_text_label.text = StringUtils.secret_translate(_pages[_page_index])
 		var last_page: bool = _page_index == _pages.size() - 1
 		if last_page and not _choice.is_empty():
-			_hint_label.text = "E / клик — дальше"
+			_hint_label.text = StringUtils.secret_translate("E / клик — дальше")
 		elif last_page:
-			_hint_label.text = "E / клик — закончить разговор"
+			_hint_label.text = StringUtils.secret_translate("E / клик — закончить разговор")
 		else:
-			_hint_label.text = "E / клик — дальше"
+			_hint_label.text = StringUtils.secret_translate("E / клик — дальше")
 		return
 	if not _choice.is_empty():
 		_show_choice()
@@ -112,11 +112,11 @@ func _advance_page() -> void:
 
 func _show_choice() -> void:
 	_in_choice = true
-	_text_label.text = str(_choice.get("prompt", ""))
-	_hint_label.text = "Выберите."
+	_text_label.text = StringUtils.secret_translate(str(_choice.get("prompt", "")))
+	_hint_label.text = StringUtils.secret_translate("Выберите.")
 	_choice_row.visible = true
-	_renew_button.text = str(_choice.get("renew_label", "Согласиться"))
-	_fade_button.text = str(_choice.get("fade_label", "Отказать"))
+	_renew_button.text = StringUtils.secret_translate(str(_choice.get("renew_label", "Согласиться")))
+	_fade_button.text = StringUtils.secret_translate(str(_choice.get("fade_label", "Отказать")))
 	_renew_button.grab_focus()
 
 

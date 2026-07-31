@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 func interact(_actor: Node3D) -> void:
 	stoke_level = 1.0
 	stoked.emit()
-	EventBus.post_notification("The fire roars back to life.")
+	EventBus.post_notification("Очаг снова ярко разгорается.")
 
 
 func _build_sparks() -> void:

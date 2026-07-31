@@ -172,6 +172,19 @@ func _add_button(text: String, handler: Callable) -> void:
 	button.custom_minimum_size = Vector2(0, 44)
 	button.add_theme_font_size_override("font_size", 18)
 	button.pressed.connect(handler)
+	
+	# Premium visual/audio hover effects (Requirement 5)
+	button.pivot_offset = Vector2(200, 22)
+	button.mouse_entered.connect(func() -> void:
+		AudioManager.play_cue(&"ui_click", -14.0)
+		var tween: Tween = button.create_tween()
+		tween.tween_property(button, "scale", Vector2(1.05, 1.05), 0.1)
+	)
+	button.mouse_exited.connect(func() -> void:
+		var tween: Tween = button.create_tween()
+		tween.tween_property(button, "scale", Vector2(1.0, 1.0), 0.12)
+	)
+
 	_buttons_box.add_child(button)
 
 

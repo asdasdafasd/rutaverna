@@ -4,12 +4,14 @@ render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabl
 // Procedural animated flame drawn on a quad. Cylindrically billboarded so
 // candle and hearth flames read from any angle. Used by the fireplace,
 // candles, and the kitchen stove.
+// Upgraded with a high-fidelity color gradient (blue base) and dynamic flicker.
 
 uniform float intensity: hint_range(0.2, 3.0) = 1.0;
 uniform float flame_speed: hint_range(0.2, 5.0) = 1.7;
 uniform float turbulence: hint_range(0.0, 1.0) = 0.45;
 uniform vec3 core_color: source_color = vec3(1.0, 0.85, 0.35);
 uniform vec3 body_color: source_color = vec3(1.0, 0.42, 0.06);
+uniform vec3 base_color: source_color = vec3(0.08, 0.16, 0.72); // Beautiful realistic blue flame base
 
 float hash21(vec2 p) {
 	p = fract(p * vec2(234.34, 435.345));
@@ -71,8 +73,17 @@ void fragment() {
 	float core = 1.0 - smoothstep(0.0, width * 0.45, abs(uv.x));
 	core *= 1.0 - smoothstep(0.05, 0.55, uv.y);
 
-	vec3 color = mix(body_color, core_color, clamp(core, 0.0, 1.0));
-	float strength = clamp(body, 0.0, 1.0) * intensity;
+	// Multi-phase color transition: blue hot base -> main body -> white-hot core
+	vec3 main_color = mix(body_color, core_color, clamp(core, 0.0, 1.0));
+	
+	// Lerp with base_color at the very bottom (where uv.y is small)
+	float base_mask = smoothstep(0.28, 0.0, uv.y);
+	vec3 color = mix(main_color, base_color, base_mask);
+
+	// Add a subtle flicker over time
+	float flicker = 0.92 + 0.12 * sin(TIME * 22.0 + wobble * 6.28);
+	float strength = clamp(body, 0.0, 1.0) * intensity * flicker;
+	
 	ALBEDO = color * strength;
 	ALPHA = strength;
 }

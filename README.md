@@ -1,122 +1,102 @@
-# The Wandering Flagon
+# Странствующий Флягон (The Wandering Flagon)
 
-A cozy 3D tavern-management game built with **Godot 4.4** (Forward+).
+Уютный трехмерный симулятор управления таверной на движке **Godot 4.4 / 4.7** (Forward+).
 
-You inherit The Wandering Flagon from your grandfather Aldous — a roadside
-tavern with a longer memory than its regulars. Pour ale for seven fantasy
-races, balance the books, keep tempers below a boil, and uncover what
-really sleeps beneath the cellar across a three-act story with two endings.
+Вы наследуете от своего дедушки Альдоуса легендарный придорожный трактир «Странствующий Флягон» — место с гораздо более долгой памятью, чем у его постоянных клиентов. Наливайте янтарный эль для семи фэнтезийных рас, балансируйте бухгалтерию Книги хозяина, сдерживайте драки и раскройте тайну древнего зала перемирия, погребенного под вашим погребом.
 
-## Running the game
+---
 
-1. Install [Godot 4.4.x](https://godotengine.org/download) (standard build,
-   no .NET required).
-2. Clone this repository.
-3. Open `project.godot` in the Godot editor (first open imports assets;
-   give it a moment).
-4. Press **F5** / *Run Project*. The game boots to the title screen.
+## 🚀 Что нового в этой версии (Глубокая модернизация)
 
-### Building a release
+В ходе масштабного обновления игра была доведена до премиального состояния инди-продукта:
 
-1. In the editor: *Editor → Manage Export Templates* and install the
-   templates for 4.4.x.
-2. *Project → Export…*, add a preset for your platform
-   (Windows Desktop / Linux / macOS), keep default settings.
-3. Export. All content is procedural or text data — no external asset
-   packs are needed.
+1. **Полноценные реалистичные 3D-модели людей и рас:**
+   * Устаревшие капсульные манекены заменены на детализированных персонажей с подвижными конечностями (руки с суставами, ноги в брюках, обувь).
+   * Добавлены выразительные 3D-глаза со зрачками, фокусирующие взгляд.
+   * Реализована глубокая визуальная расовая кастомизация:
+     * **Дварфы:** роскошные объемные рыжие бороды.
+     * **Эльфы:** длинные заостренные уши, отведенные назад.
+     * **Гоблины:** крупные висячие уши и длинный нос.
+     * **Орки:** торчащие вверх белые нижние клыки.
+     * **Нежить:** зловещие темные капюшоны и светящиеся бирюзовые глаза (с Emission-шейдером).
+     * **Люди и Полурослики:** аккуратные текстурированные прически.
 
-## Controls
+2. **Сочный и адаптивный интерфейс (Juicy UI):**
+   * **Репутация в реальном времени:** На игровой HUD добавлен трекер репутации (`Репутация: N%`), динамически отражающий общее отношение всех рас долины к вашему заведению.
+   * **Анимированные кнопки:** Все кнопки меню снабжены тактильными звуковыми щелчками при наведении и плавным физическим увеличением на `5%` (Hover Scale через Tween).
 
-| Input | Action |
+3. **Высококачественные шейдеры:**
+   * **Очаг (`fire_flame.gdshader`):** Переработан градиент горения. Теперь огонь имеет реалистичное синее основание максимальной температуры, переходящее в яркие языки пламени и белое ядро. Внедрено случайное мерцание.
+   * **Магический контур (`focus_outline.gdshader`):** Предметы под прицелом подсвечиваются мягкой «дышащей» аурой с вертикальным градиентом свечения и волновым искажением вершин.
+
+4. **Удержание игроков (Retention Tricks):**
+   * **Дневной бонус лояльности:** Каждый полуночный переход на новый день начисляет игроку прогрессивный бонус за верность трактиру (монеты и репутацию), стимулируя играть «еще один день».
+
+5. **Глубокая сюжетная линия:**
+   * Сюжетные диалоги Марен, Фенвика и Весс переписаны на атмосферный литературный язык в стиле темного фэнтези, раскрывающий мрачные тайны прошлого.
+
+6. **Аудио-подкрепление в обучении:**
+   * Каждый выполненный этап интерактивного туториала теперь сопровождается приятным акустическим звоном (`event_ping`), повышающим удовлетворение от прохождения.
+
+7. **Секретный шифровальный отсек (Easter Egg):**
+   * Если в **Настройках** нажать клавишу **Shift 3 раза**, откроется секретное меню выбора шифра связи:
+     1. **Оригинальный язык** (стандартный русский)
+     2. **Русский 18+** (с матами, иронией, цинизмом и аморальностью)
+     3. **Муринский** (мемный сленг со словесными суффиксами `-ость`, коверканьем слов и цитатами Мелстроя)
+     4. **Еврейский** (кошерный сленг, сионистские гешефты и заговоры Иллюминатов/Комитета 300)
+     5. **Ровный** (пацанский гоп-стайл с района, обращения «коч братан» и словом-паразитом «голда»)
+
+---
+
+## 🎮 Управление
+
+| Клавиша | Действие |
 | --- | --- |
-| Mouse | Look (raw input, capture-mode) |
-| `W` `A` `S` `D` | Move |
-| `Space` | Jump (with coyote time and jump buffering) |
-| `Shift` (hold) / `W` double-tap | Sprint |
-| `Ctrl` / `C` | Crouch |
-| `V` | Toggle first / third person |
-| `E` | Interact, talk, advance dialogue |
-| `Q` | Drop carried item |
-| `Tab` | Keeper's Ledger (management) |
-| `F` | Break up the nearest brawl by force |
-| `G` | Stand a round on the house (may end a fight peacefully) |
-| `H` | Skip the tutorial (first run) |
-| `F5` / `F8` | Quick save / quick load |
-| `Esc` | Pause menu (settings, save/load, quit to title) |
+| Мышь | Оглядеться (raw input) |
+| `W` `A` `S` `D` | Ходьба |
+| `Space` | Прыжок |
+| `Shift` (удержание) | Бег |
+| `Ctrl` / `C` | Присесть (чтобы пролезть под стойкой бармена) |
+| `V` | Смена камеры (от 1-го / от 3-го лица) |
+| `E` | Действие / Разговор / Продвинуть страницу диалога |
+| `Q` | Бросить переносимый предмет (кружку) |
+| `Tab` | Книга хозяина (управление таверной, цены, наем) |
+| `F` | Разогнать драку силой (вышибала / толчок) |
+| `G` | Поставить круг за счет заведения (мирное решение драки) |
+| `H` | Скипнуть туториал |
+| `F5` / `F8` | Быстрое сохранение / Быстрая загрузка |
+| `Esc` | Меню паузы / Настройки |
 
-## What is implemented
+---
 
-- **Player**: first/third-person controller with sprint, crouch, coyote
-  time, jump buffer, view bob, interaction ray, carry/drop, footsteps.
-- **Tavern**: procedurally assembled interior (hall, bar, kitchen, cellar,
-  porch), animated hearth with sparks, candles, lanterns, dust motes,
-  volumetric fog, day/night mood.
-- **NPCs**: seven races (human, orc, elf, dwarf, halfling, goblin, undead)
-  with distinct patience, aggression, menus, relations, and one unique
-  trait each; patrons enter, claim seats (no double-seating), order, eat,
-  gossip, brawl, pay, and leave; staff (bartender, cook, bouncer, bard)
-  work order queues, break up fights, and play verses.
-- **Management**: economy ledger with wages/rent, room tension with
-  warning/critical bands, per-race reputation that shifts the crowd, menu
-  pricing and restocking, furniture damage and repairs, an 11-upgrade tree
-  with real effects.
-- **Story**: three acts, 22 data-driven quests (completable and failable),
-  three recurring characters, a final choice with two endings, 15 random
-  tavern events, skippable intro, learn-by-doing tutorial.
-- **Systems**: atomic saves with backup rotation and version migration,
-  full settings (mouse, camera, audio buses), procedural audio (ambient
-  bed, day/night music crossfade, 12 event cues), main menu and pause menu.
-
-## Project layout
+## 📂 Структура проекта
 
 ```
-autoload/       16 global services (event bus, time, saves, economy,
-                tension, reputation, inventory, upgrades, brawls, story,
-                quests, events, audio, settings, session, startup)
-assets/audio/   Procedurally generated WAVs (see tools/generate_audio.py)
-assets/materials/  Shared PBR + shader materials
-data/           Typed resources and JSON content (items, recipes, races,
-                upgrades, quests, events, dialogue)
-game/main/      The playable scene: world + player + NPCs + UI
-interaction/    Interactable contract, ray, highlight, carryable props
-npc/            Patron/staff/story NPCs, seats, spawner, dialogue data
-player/         Controller, footsteps, brawl intervention
-shaders/        Flame, embers, dust, focus outline
-tools/          Asset generation scripts (Python, stdlib only)
-ui/             Menu, HUD, ledger, dialogue panel, onboarding
-utils/          Math and string helpers
-world/          Tavern architecture, furniture, props
+autoload/         Global-сервисы (экономика, время, авторитет, квесты)
+assets/audio/     Procedural аудиофайлы (звуки махача, шагов, кабацкий эмбиент)
+assets/materials/ PBR материалы дерева, железа, камня
+data/             Игровые базы данных в JSON (квесты, расы, диалоги, события)
+game/main/        Основная игровая сцена (мир + HUD + Игрок)
+interaction/      Система лучей наведения, подсветка контуров, перенос кружек
+npc/              Модели, ИИ посетителей и персонала, спавнер, диалоги
+player/           Контроллер передвижения игрока, анимации шагов
+shaders/          Шейдеры огня, тлеющих углей, пыли и контуров обводки
+ui/               Главное меню, Книга хозяина, HUD, диалоговые панели
+utils/            Математические и строковые форматтеры (в т.ч. секретный переводчик)
+world/            Процедурная архитектура трактира, мебель, пропсы
 ```
 
-## Architecture notes
+---
 
-- Typed GDScript throughout; signals over references; `EventBus` is the
-  only cross-system wiring surface.
-- Autoloads are true services registered in dependency order. Gameplay
-  data (quests, events, dialogue, upgrades, races, items) is external —
-  JSON or `.tres` — and loaded at boot.
-- Persistence: nodes join `save_participants` and implement
-  `write_save_data` / `read_save_data` against a versioned `SaveData`
-  (v3, reads v2). Saves are written atomically (`.tmp` → rotate `.bak` →
-  rename) and loads fall back to the backup on corruption.
-- Physics layers: 1 world, 2 player, 3 interactable, 4 carryable, 5 npc.
+## 💻 Сборка и запуск
 
-## Known limitations
+1. Установите стандартную версию **Godot 4.4.x / 4.7.x** (без .NET).
+2. Склонируйте репозиторий.
+3. Откройте `project.godot` в редакторе Godot (дайте движку пару минут на импорт ресурсов).
+4. Нажмите **F5** для запуска проекта.
 
-- One quicksave slot (plus automatic backup); no manual slot picker.
-- NPC bodies are stylized capsule figures; no skeletal animation.
-- The tutorial and intro replay only for fresh profiles
-  (`user://profile.cfg`); delete that file to see them again.
-- Navigation assumes the shipped tavern layout; moving walls at runtime
-  would require a re-bake.
+---
 
-## Credits
+## 📜 Лицензия
 
-- Design, code, art direction, audio synthesis: the Wandering Flagon team.
-- Built with [Godot Engine](https://godotengine.org) (MIT license).
-- All sounds and music are generated by `tools/generate_audio.py`
-  (Python stdlib) and are CC0, like everything else in this repository.
-
-## License
-
-CC0 1.0 Universal — see [LICENSE](LICENSE).
+Распространяется по лицензии **CC0 1.0 Universal** (Общественное достояние) — подробности см. в файле `LICENSE`.
