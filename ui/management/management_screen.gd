@@ -170,7 +170,7 @@ func _build_interface() -> void:
 
 	var hint: Label = Label.new()
 	hint.name = "Hint"
-	hint.text = "Tab — закрыть книгу    Esc — закрыть"
+	hint.text = StringUtils.secret_translate("Tab — закрыть книгу    Esc — закрыть")
 	hint.add_theme_color_override("font_color", MUTED_COLOR)
 	hint.add_theme_font_size_override("font_size", 13)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -183,7 +183,7 @@ func _build_header() -> Control:
 	header.add_theme_constant_override("separation", 24)
 
 	var title: Label = Label.new()
-	title.text = "Странствующий Флягон — Книга хозяина"
+	title.text = StringUtils.secret_translate("Странствующий Флягон — Книга хозяина")
 	title.add_theme_color_override("font_color", HEADER_COLOR)
 	title.add_theme_font_size_override("font_size", 24)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -213,7 +213,7 @@ func _add_tab(tab_title: String) -> VBoxContainer:
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.name = tab_title.replace(" & ", "And").replace(" ", "")
 	_tabs.add_child(scroll)
-	_tabs.set_tab_title(_tabs.get_tab_count() - 1, tab_title)
+	_tabs.set_tab_title(_tabs.get_tab_count() - 1, StringUtils.secret_translate(tab_title))
 	var box: VBoxContainer = VBoxContainer.new()
 	box.name = "Content"
 	box.add_theme_constant_override("separation", 6)
@@ -230,7 +230,7 @@ func _add_journal_tab() -> RichTextLabel:
 	text.scroll_following = true
 	text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_tabs.add_child(text)
-	_tabs.set_tab_title(_tabs.get_tab_count() - 1, "Журнал")
+	_tabs.set_tab_title(_tabs.get_tab_count() - 1, StringUtils.secret_translate("Журнал"))
 	return text
 
 
@@ -242,9 +242,9 @@ func _refresh_header() -> void:
 	_tension_bar.value = TensionManager.tension
 	var level: int = TensionManager.level()
 	var level_names: Array[String] = ["Спокойно", "Неспокойно", "КРИТИЧНО"]
-	_tension_label.text = "Напряжение в зале: %s (%d)" % [
+	_tension_label.text = StringUtils.secret_translate("Напряжение в зале: %s (%d)" % [
 		level_names[level], int(TensionManager.tension),
-	]
+	])
 	_tension_label.add_theme_color_override("font_color", TENSION_COLORS[level])
 	var fill: StyleBoxFlat = StyleBoxFlat.new()
 	fill.bg_color = TENSION_COLORS[level]
@@ -411,8 +411,8 @@ func _refresh_staff() -> void:
 		)
 	))
 	_staff_box.add_child(_muted_label(
-		"Wages and rent are charged at midnight. Missing them hurts "
-		+ "reputation and rattles the room."
+		"Плата за аренду и жалование персоналу списываются в полночь. "
+		+ "Неуплата вредит репутации и накаляет обстановку в зале."
 	))
 
 
@@ -683,7 +683,7 @@ func _maybe_show_tip() -> void:
 
 func _section_label(text: String) -> Label:
 	var label: Label = Label.new()
-	label.text = text
+	label.text = StringUtils.secret_translate(text)
 	label.add_theme_color_override("font_color", ACCENT_COLOR)
 	label.add_theme_font_size_override("font_size", 17)
 	return label
@@ -693,12 +693,12 @@ func _info_row(key: String, value: String) -> HBoxContainer:
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	var key_label: Label = Label.new()
-	key_label.text = key
+	key_label.text = StringUtils.secret_translate(key)
 	key_label.custom_minimum_size = Vector2(220, 0)
 	key_label.add_theme_color_override("font_color", MUTED_COLOR)
 	row.add_child(key_label)
 	var value_label: Label = Label.new()
-	value_label.text = value
+	value_label.text = StringUtils.secret_translate(value)
 	value_label.add_theme_color_override("font_color", HEADER_COLOR)
 	row.add_child(value_label)
 	return row
@@ -706,7 +706,7 @@ func _info_row(key: String, value: String) -> HBoxContainer:
 
 func _muted_label(text: String) -> Label:
 	var label: Label = Label.new()
-	label.text = text
+	label.text = StringUtils.secret_translate(text)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_font_size_override("font_size", 13)
 	label.add_theme_color_override("font_color", MUTED_COLOR)

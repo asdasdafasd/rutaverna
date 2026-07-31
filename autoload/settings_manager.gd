@@ -26,6 +26,14 @@ const MAX_MOUSE_SENSITIVITY: float = 0.5
 const MIN_FIELD_OF_VIEW: float = 60.0
 const MAX_FIELD_OF_VIEW: float = 110.0
 
+enum SecretLanguage {
+	ORIGINAL = 0,
+	RU_18 = 1,
+	MURINSKY = 2,
+	JEWISH = 3,
+	ROVNY = 4,
+}
+
 ## Degrees of camera rotation per pixel of mouse travel.
 var mouse_sensitivity: float = DEFAULT_MOUSE_SENSITIVITY:
 	set(value):
@@ -69,6 +77,11 @@ var sfx_volume: float = DEFAULT_SFX_VOLUME:
 		sfx_volume = clampf(value, 0.0, 1.0)
 		_persist()
 
+var secret_language: int = SecretLanguage.ORIGINAL:
+	set(value):
+		secret_language = value
+		_persist()
+
 var _loading: bool = false
 
 
@@ -106,6 +119,9 @@ func _load_from_disk() -> void:
 	sfx_volume = float(
 		config.get_value(SECTION_AUDIO, "sfx_volume", DEFAULT_SFX_VOLUME)
 	)
+	secret_language = int(
+		config.get_value("secret", "secret_language", SecretLanguage.ORIGINAL)
+	)
 	_loading = false
 	settings_changed.emit()
 
@@ -127,6 +143,7 @@ func _write_to_disk() -> void:
 	config.set_value(SECTION_AUDIO, "music_volume", music_volume)
 	config.set_value(SECTION_AUDIO, "ambient_volume", ambient_volume)
 	config.set_value(SECTION_AUDIO, "sfx_volume", sfx_volume)
+	config.set_value("secret", "secret_language", secret_language)
 	var error: Error = config.save(SETTINGS_PATH)
 	if error != OK:
 		push_warning("SettingsManager: failed to write %s (error %d)" % [SETTINGS_PATH, error])

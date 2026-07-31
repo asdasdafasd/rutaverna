@@ -139,6 +139,9 @@ func _activate() -> void:
 func _advance() -> void:
 	if _step >= Step.DONE:
 		return
+	# Play a satisfying chime for completing a tutorial step (Requirement 11)
+	AudioManager.play_cue(&"event_ping", -6.0)
+	
 	_step = (_step + 1) as Step
 	if _step == Step.DONE:
 		_show_step()
@@ -149,9 +152,9 @@ func _advance() -> void:
 
 
 func _show_step() -> void:
-	_title_label.text = STEP_TITLES[_step]
-	_text_label.text = STEP_TEXTS[_step]
-	_hint_label.text = "" if _step == Step.DONE else "H — пропустить обучение"
+	_title_label.text = StringUtils.secret_translate(STEP_TITLES[_step])
+	_text_label.text = StringUtils.secret_translate(STEP_TEXTS[_step])
+	_hint_label.text = "" if _step == Step.DONE else StringUtils.secret_translate("H — пропустить обучение")
 
 
 func _finish(mark: bool) -> void:

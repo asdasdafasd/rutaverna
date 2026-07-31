@@ -23,8 +23,8 @@ collision_layer = 12
 collision_mask = 1
 mass = 0.6
 script = ExtResource("1")
-prompt_verb = "Pick up"
-display_name = "Tankard"
+prompt_verb = "Взять"
+display_name = "Кружка"
 item_id = &"tankard"
 
 [node name="Body" type="MeshInstance3D" parent="."]

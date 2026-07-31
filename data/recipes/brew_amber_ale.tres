@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1")
 id = &"brew_amber_ale"
-display_name = "Amber Ale (house brew)"
-description = "Barley, patience, and the cellar's cool dark."
+display_name = "Янтарный эль (домашний)"
+description = "Ячмень, терпение и прохладная темнота погреба."
 ingredient_ids = Array[StringName]([&"barley_sack"])
 ingredient_counts = Array[int]([1])
 output_item_id = &"amber_ale"

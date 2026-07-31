@@ -267,7 +267,7 @@ func _place_order(wants_drink: bool) -> void:
 	if item_id == &"":
 		# Everything they'd order is sold out: sour moment for the house.
 		mood = maxf(0.0, mood - MOOD_GOUGING_PENALTY)
-		TensionManager.add_tension(TENSION_SOLD_OUT, "the kitchen ran dry")
+		TensionManager.add_tension(TENSION_SOLD_OUT, "кухня опустела")
 		ReputationManager.adjust(race.id, REPUTATION_SOLD_OUT)
 		say(DialogueLibrary.patron_line(DialogueLibrary.MOMENT_WAITING, race.id))
 		if wants_drink:
@@ -573,7 +573,7 @@ func _begin_leaving(angry: bool) -> void:
 	)
 	if angry:
 		TensionManager.add_tension(
-			TENSION_ANGRY_LEAVE, "%s stormed out" % npc_name
+			TENSION_ANGRY_LEAVE, "%s в ярости покинул зал" % npc_name
 		)
 		ReputationManager.adjust(race.id, REPUTATION_ANGRY_LEAVE)
 	else:

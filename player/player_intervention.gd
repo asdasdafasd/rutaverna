@@ -41,7 +41,7 @@ func _try_soothe() -> void:
 		EventBus.post_notification("Рядом некому успокаивать.")
 		return
 	if not EconomyManager.try_spend(
-		SOOTHE_COST_COPPER, EconomyManager.Category.HOSPITALITY, "a round on the house"
+		SOOTHE_COST_COPPER, EconomyManager.Category.HOSPITALITY, "круг за счёт заведения"
 	):
 		EventBus.post_notification("Вам не хватает монет на круг за счёт заведения.")
 		return

@@ -38,5 +38,5 @@ func is_active() -> bool:
 
 ## Human-readable summary for logs and debugging.
 func describe() -> String:
-	var kind_name: String = "drink" if kind == Kind.DRINK else "food"
-	return "%s order: %s" % [kind_name, item_id]
+	var kind_name: String = "напиток" if kind == Kind.DRINK else "блюдо"
+	return "заказ (%s): %s" % [kind_name, item_id]

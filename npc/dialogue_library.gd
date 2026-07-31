@@ -43,13 +43,13 @@ static var _loaded: bool = false
 ## no lines for this race at all (used for race-exclusive moments).
 static func patron_line(moment: String, race_id: StringName) -> String:
 	_ensure_loaded()
-	return _pick(_patron_lines, moment, String(race_id))
+	return StringUtils.secret_translate(_pick(_patron_lines, moment, String(race_id)))
 
 
 ## Random staff line for [param moment].
 static func staff_line(moment: String) -> String:
 	_ensure_loaded()
-	return _pick(_staff_lines, moment, DEFAULT_KEY)
+	return StringUtils.secret_translate(_pick(_staff_lines, moment, DEFAULT_KEY))
 
 
 ## True when [param moment] has lines specifically authored for [param race_id].

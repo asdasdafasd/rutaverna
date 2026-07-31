@@ -78,7 +78,7 @@ func make_accord_choice(renewed: bool) -> void:
 		set_flag(&"accord_faded")
 		# Letting it fade frees the binding coin Aldous paid each season.
 		EconomyManager.earn(
-			120, EconomyManager.Category.QUEST, "the Accord's binding coin, unspent"
+			120, EconomyManager.Category.QUEST, "связующая монета Соглашения, не потраченная"
 		)
 	set_flag(&"accord_choice_made")
 

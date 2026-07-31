@@ -109,7 +109,7 @@ func try_repair_damage() -> bool:
 	if damage_owed_copper <= 0:
 		return true
 	if not EconomyManager.try_spend(
-		damage_owed_copper, EconomyManager.Category.REPAIR, "furniture repairs"
+		damage_owed_copper, EconomyManager.Category.REPAIR, "ремонт мебели"
 	):
 		return false
 	damage_owed_copper = 0

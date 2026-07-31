@@ -209,6 +209,196 @@ func _build_body() -> void:
 	_collision_shape.position.y = body_height * 0.5
 	add_child(_collision_shape)
 
+	# --- UPGRADE: HIGH-QUALITY 3D DETAILS (Requirement 4 & 6) ---
+	var eye_white_mat: StandardMaterial3D = StandardMaterial3D.new()
+	eye_white_mat.albedo_color = Color(0.95, 0.95, 0.95)
+	eye_white_mat.roughness = 0.1
+	
+	var eye_black_mat: StandardMaterial3D = StandardMaterial3D.new()
+	eye_black_mat.albedo_color = Color(0.05, 0.05, 0.05)
+	eye_black_mat.roughness = 0.1
+	
+	var hair_brown_mat: StandardMaterial3D = StandardMaterial3D.new()
+	hair_brown_mat.albedo_color = Color(0.32, 0.2, 0.12)
+	hair_brown_mat.roughness = 0.9
+	
+	var beard_orange_mat: StandardMaterial3D = StandardMaterial3D.new()
+	beard_orange_mat.albedo_color = Color(0.85, 0.45, 0.15)
+	beard_orange_mat.roughness = 0.9
+	
+	var clothing_dark_mat: StandardMaterial3D = StandardMaterial3D.new()
+	clothing_dark_mat.albedo_color = Color(0.18, 0.15, 0.14)
+	clothing_dark_mat.roughness = 0.8
+
+	# Add Eyes to Head
+	var eye_rad: float = head.radius * 0.18
+	var is_undead: bool = (race != null and race.id == &"undead")
+	
+	for eye_sign in [-1.0, 1.0]:
+		var eye_mesh: MeshInstance3D = MeshInstance3D.new()
+		var eye_geom: SphereMesh = SphereMesh.new()
+		eye_geom.radius = eye_rad
+		eye_geom.height = eye_rad * 2.0
+		
+		if is_undead:
+			var undead_glow: StandardMaterial3D = StandardMaterial3D.new()
+			undead_glow.albedo_color = Color(0.0, 0.8, 0.9)
+			undead_glow.emission_enabled = true
+			undead_glow.emission = Color(0.0, 0.8, 0.9)
+			undead_glow.emission_energy_multiplier = 2.5
+			eye_geom.material = undead_glow
+			eye_mesh.mesh = eye_geom
+		else:
+			eye_geom.material = eye_white_mat
+			eye_mesh.mesh = eye_geom
+			
+			var pupil_mesh: MeshInstance3D = MeshInstance3D.new()
+			var pupil_geom: SphereMesh = SphereMesh.new()
+			pupil_geom.radius = eye_rad * 0.45
+			pupil_geom.height = eye_rad * 0.9
+			pupil_geom.material = eye_black_mat
+			pupil_mesh.mesh = pupil_geom
+			pupil_mesh.position = Vector3(0.0, 0.0, -eye_rad * 0.8)
+			eye_mesh.add_child(pupil_mesh)
+			
+		eye_mesh.position = Vector3(eye_sign * head.radius * 0.32, head.radius * 0.15, -head.radius * 0.88)
+		_head_mesh.add_child(eye_mesh)
+
+	# Add Limbs (Arms) to Torso
+	var arm_len: float = torso.height * 0.55
+	var arm_rad: float = torso.radius * 0.24
+	var shoulder_height: float = torso.height * 0.22
+	
+	for arm_sign in [-1.0, 1.0]:
+		var arm_node: Node3D = Node3D.new()
+		arm_node.position = Vector3(arm_sign * (torso.radius + arm_rad * 0.6), shoulder_height, 0.0)
+		_body_mesh.add_child(arm_node)
+		
+		var arm_mesh: MeshInstance3D = MeshInstance3D.new()
+		var arm_geom: CapsuleMesh = CapsuleMesh.new()
+		arm_geom.radius = arm_rad
+		arm_geom.height = arm_len
+		arm_geom.material = material
+		arm_mesh.mesh = arm_geom
+		arm_mesh.position = Vector3(0.0, -arm_len * 0.4, 0.0)
+		arm_node.add_child(arm_mesh)
+		
+		arm_node.rotation.z = arm_sign * -0.15
+		arm_node.rotation.x = 0.1
+
+	# Add Limbs (Legs) to Torso
+	var leg_len: float = torso.height * 0.45
+	var leg_rad: float = torso.radius * 0.28
+	
+	for leg_sign in [-1.0, 1.0]:
+		var leg_mesh: MeshInstance3D = MeshInstance3D.new()
+		var leg_geom: CylinderMesh = CylinderMesh.new()
+		leg_geom.top_radius = leg_rad
+		leg_geom.bottom_radius = leg_rad * 0.85
+		leg_geom.height = leg_len
+		leg_geom.material = clothing_dark_mat
+		leg_mesh.mesh = leg_geom
+		leg_mesh.position = Vector3(leg_sign * torso.radius * 0.45, -torso.height * 0.5 - leg_len * 0.1, 0.0)
+		_body_mesh.add_child(leg_mesh)
+		
+		var boot_mesh: MeshInstance3D = MeshInstance3D.new()
+		var boot_geom: BoxMesh = BoxMesh.new()
+		boot_geom.size = Vector3(leg_rad * 1.8, leg_rad * 1.0, leg_rad * 2.8)
+		boot_geom.material = clothing_dark_mat
+		boot_mesh.mesh = boot_geom
+		boot_mesh.position = Vector3(0.0, -leg_len * 0.5, -leg_rad * 0.6)
+		leg_mesh.add_child(boot_mesh)
+
+	# Racial details
+	if race != null:
+		var race_id: StringName = race.id
+		
+		if race_id == &"elf":
+			for ear_sign in [-1.0, 1.0]:
+				var ear_mesh: MeshInstance3D = MeshInstance3D.new()
+				var ear_geom: CylinderMesh = CylinderMesh.new()
+				ear_geom.top_radius = 0.01
+				ear_geom.bottom_radius = head.radius * 0.15
+				ear_geom.height = head.radius * 0.5
+				ear_geom.material = material
+				ear_mesh.mesh = ear_geom
+				ear_mesh.position = Vector3(ear_sign * head.radius * 0.98, head.radius * 0.2, head.radius * 0.15)
+				ear_mesh.rotation.z = ear_sign * -0.7
+				ear_mesh.rotation.x = -0.3
+				_head_mesh.add_child(ear_mesh)
+				
+		elif race_id == &"dwarf":
+			var beard_mesh: MeshInstance3D = MeshInstance3D.new()
+			var beard_geom: BoxMesh = BoxMesh.new()
+			beard_geom.size = Vector3(head.radius * 0.95, head.radius * 1.25, head.radius * 0.45)
+			beard_geom.material = beard_orange_mat
+			beard_mesh.mesh = beard_geom
+			beard_mesh.position = Vector3(0.0, -head.radius * 0.55, -head.radius * 0.72)
+			_head_mesh.add_child(beard_mesh)
+			
+		elif race_id == &"goblin":
+			for ear_sign in [-1.0, 1.0]:
+				var ear_mesh: MeshInstance3D = MeshInstance3D.new()
+				var ear_geom: CylinderMesh = CylinderMesh.new()
+				ear_geom.top_radius = 0.01
+				ear_geom.bottom_radius = head.radius * 0.22
+				ear_geom.height = head.radius * 0.65
+				ear_geom.material = material
+				ear_mesh.mesh = ear_geom
+				ear_mesh.position = Vector3(ear_sign * head.radius * 0.98, -head.radius * 0.05, 0.0)
+				ear_mesh.rotation.z = ear_sign * -1.35
+				_head_mesh.add_child(ear_mesh)
+				
+			var nose_mesh: MeshInstance3D = MeshInstance3D.new()
+			var nose_geom: CylinderMesh = CylinderMesh.new()
+			nose_geom.top_radius = 0.01
+			nose_geom.bottom_radius = head.radius * 0.15
+			nose_geom.height = head.radius * 0.45
+			nose_geom.material = material
+			nose_mesh.mesh = nose_geom
+			nose_mesh.position = Vector3(0.0, -head.radius * 0.1, -head.radius * 1.1)
+			nose_mesh.rotation.x = -PI / 2.0
+			_head_mesh.add_child(nose_mesh)
+			
+		elif race_id == &"orc":
+			for tusk_sign in [-1.0, 1.0]:
+				var tusk_mesh: MeshInstance3D = MeshInstance3D.new()
+				var tusk_geom: CylinderMesh = CylinderMesh.new()
+				tusk_geom.top_radius = 0.005
+				tusk_geom.bottom_radius = head.radius * 0.08
+				tusk_geom.height = head.radius * 0.25
+				tusk_geom.material = eye_white_mat
+				tusk_mesh.mesh = tusk_geom
+				tusk_mesh.position = Vector3(tusk_sign * head.radius * 0.35, -head.radius * 0.4, -head.radius * 0.82)
+				tusk_mesh.rotation.x = 0.25
+				tusk_mesh.rotation.z = tusk_sign * -0.15
+				_head_mesh.add_child(tusk_mesh)
+				
+		elif race_id == &"undead":
+			var hood_mesh: MeshInstance3D = MeshInstance3D.new()
+			var hood_geom: SphereMesh = SphereMesh.new()
+			hood_geom.radius = head.radius * 1.12
+			hood_geom.height = head.radius * 2.24
+			
+			var hood_mat: StandardMaterial3D = StandardMaterial3D.new()
+			hood_mat.albedo_color = Color(0.12, 0.11, 0.14)
+			hood_mat.roughness = 0.95
+			hood_geom.material = hood_mat
+			
+			hood_mesh.mesh = hood_geom
+			hood_mesh.position = Vector3(0.0, head.radius * 0.1, head.radius * 0.15)
+			_head_mesh.add_child(hood_mesh)
+			
+		elif race_id == &"human" or race_id == &"halfling":
+			var hair_mesh: MeshInstance3D = MeshInstance3D.new()
+			var hair_geom: SphereMesh = SphereMesh.new()
+			hair_geom.radius = head.radius * 1.05
+			hair_geom.height = head.radius * 1.6
+			hair_geom.material = hair_brown_mat
+			hair_mesh.mesh = hair_geom
+			hair_mesh.position = Vector3(0.0, head.radius * 0.25, head.radius * 0.1)
+			_head_mesh.add_child(hair_mesh)
+
 
 func _build_navigation_agent() -> void:
 	_navigation_agent = NavigationAgent3D.new()

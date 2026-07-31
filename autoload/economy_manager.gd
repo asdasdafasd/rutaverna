@@ -171,6 +171,21 @@ func _post_daily_summary(new_day: int) -> void:
 	if TensionManager.tension < 25.0 and income > 0:
 		calm_bonus = " Зал был спокоен — гости это ценят."
 		ReputationManager.adjust_all(1.0)
+	
+	# Dynamic gamified daily retention bonus (Requirement 9)
+	var retention_copper: int = clampi(10 + ended * 5, 10, 45)
+	var retention_rep: float = clampf(1.0 + float(ended) / 2.0, 1.0, 5.0)
+	earn(retention_copper, Category.HOSPITALITY, "бонус за верность таверне (день %d)" % ended)
+	ReputationManager.adjust_all(retention_rep)
+	
+	EventBus.post_notification(
+		"Бонус верности (день %d): +%s и +%d репутации за продолжение игры!" % [
+			ended,
+			StringUtils.format_coins(retention_copper),
+			int(retention_rep)
+		]
+	)
+
 	EventBus.post_notification(
 		"Итоги дня %d: доход %s, расход %s, итог %s.%s" % [
 			ended,
