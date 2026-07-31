@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pork_shank"
+display_name = "Копчёная свиная рулька"
+description = "Вяленая на яблоневых щепах. Сердце настоящей похлёбки."
+category = 2
+base_value = 5
+weight = 1.4
+stackable = true
+max_stack = 8

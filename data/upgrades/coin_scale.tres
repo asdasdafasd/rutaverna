@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"coin_scale"
+display_name = "Купеческие весы"
+description = "Ни один гоблин не обсчитает хозяина с весами на стойке. Чаевые на 20% щедрее, а обман с мелочью не проходит."
+branch = 3
+cost_copper = 220
+requires_id = &""
+effects = Dictionary[StringName, float]({&"tip_bonus": 0.2, &"skim_protection": 1.0})

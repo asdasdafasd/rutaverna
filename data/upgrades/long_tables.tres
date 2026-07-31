@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"long_tables"
+display_name = "Длинные столы"
+description = "Замени круглые столы общими досками. Лимит гостей +4."
+branch = 0
+cost_copper = 300
+requires_id = &"extra_stools"
+effects = Dictionary[StringName, float]({&"max_patrons_bonus": 4.0})

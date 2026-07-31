@@ -1,0 +1,446 @@
+{
+	"quests": [
+		{
+			"id": "first_steps",
+			"title": "Первые шаги за стойкой",
+			"act": 1,
+			"description": "Странствующий Флягон теперь твой, чернила на акте ещё не высохли. Докажи, что краны работают: дождись, пока два заказа дойдут до столов.",
+			"objectives": [
+				{
+					"type": "serve_orders",
+					"count": 2,
+					"label": "Доставь 2 заказа гостям"
+				}
+			],
+			"rewards": {
+				"copper": 20,
+				"flags": [
+					"keeper_serving"
+				]
+			}
+		},
+		{
+			"id": "open_the_books",
+			"title": "Открой книгу",
+			"act": 1,
+			"description": "Дед Альдоус держал книгу в ящике стойки. Открой Книгу хозяина и посмотри цифрам в глаза.",
+			"objectives": [
+				{
+					"type": "open_ledger",
+					"count": 1,
+					"label": "Открой Книгу хозяина (Tab)"
+				}
+			],
+			"rewards": {
+				"copper": 10
+			}
+		},
+		{
+			"id": "stock_the_cellar",
+			"title": "Запасы в погребе",
+			"act": 1,
+			"description": "Пустые бочки никого не напоят. Закажи свежую партию чего угодно, пока краны не иссякли.",
+			"objectives": [
+				{
+					"type": "restock_any",
+					"count": 1,
+					"label": "Закажи любой товар из Книги"
+				}
+			],
+			"rewards": {
+				"copper": 15
+			}
+		},
+		{
+			"id": "word_of_mouth",
+			"title": "Сарафанное радио",
+			"act": 1,
+			"description": "Таверна живёт языками завсегдатаев. Проводи трёх платящих гостей в ночь с монетами на стойке.",
+			"objectives": [
+				{
+					"type": "paid_patrons",
+					"count": 3,
+					"label": "Пусть 3 гостя оплатят счёт"
+				}
+			],
+			"rewards": {
+				"all_reputation": 2
+			}
+		},
+		{
+			"id": "meet_the_courier",
+			"title": "Сумка гонца",
+			"act": 1,
+			"prereq_quests": [
+				"first_steps"
+			],
+			"description": "Гонца по имени Марен уже спрашивали нового хозяина. У неё что-то от Альдоуса — найди её, когда зайдёт.",
+			"objectives": [
+				{
+					"type": "talk_to",
+					"target": "maren",
+					"count": 1,
+					"label": "Поговори с гонцом Марен"
+				}
+			],
+			"rewards": {
+				"copper": 25,
+				"flags": [
+					"act1_letter"
+				]
+			}
+		},
+		{
+			"id": "house_in_order",
+			"title": "Дом в порядке",
+			"act": 1,
+			"prereq_quests": [
+				"open_the_books"
+			],
+			"description": "Альдоус в последние годы дал дому устать. Вложись в одно улучшение и сделай Флягон своим.",
+			"objectives": [
+				{
+					"type": "buy_upgrade",
+					"count": 1,
+					"label": "Купи любое улучшение"
+				}
+			],
+			"rewards": {
+				"copper": 30
+			}
+		},
+		{
+			"id": "the_old_chill",
+			"title": "Старый холод",
+			"act": 2,
+			"prereq_flags": [
+				"act1_letter"
+			],
+			"description": "Марен говорила, что бледные в дни Альдоуса пили здесь тихо, как снегопад. Держи дверь открытой допоздна и дождись одного.",
+			"objectives": [
+				{
+					"type": "race_visit",
+					"target": "undead",
+					"count": 1,
+					"label": "Пусть нежить заглянет в таверну"
+				}
+			],
+			"rewards": {
+				"flags": [
+					"chill_witnessed"
+				]
+			}
+		},
+		{
+			"id": "fenwicks_tale",
+			"title": "Сказ Фенвика",
+			"act": 2,
+			"prereq_flags": [
+				"chill_witnessed"
+			],
+			"description": "Старый Фенвик пил рядом с дедом сорок лет, а дварфы не забывают, за что поднимали кружку. Он знает, что лежит под этими досками.",
+			"objectives": [
+				{
+					"type": "talk_to",
+					"target": "fenwick",
+					"count": 1,
+					"label": "Поговори со старым Фенвиком"
+				}
+			],
+			"rewards": {
+				"flags": [
+					"heard_of_accord"
+				]
+			}
+		},
+		{
+			"id": "beneath_the_boards",
+			"title": "Под досками",
+			"act": 2,
+			"prereq_flags": [
+				"heard_of_accord"
+			],
+			"description": "Фенвик клянётся: старый зал перемирия не сгорел — его закопали. Ищи в погребе камень, о котором он говорил.",
+			"objectives": [
+				{
+					"type": "examine_marker",
+					"target": "accord_stone",
+					"count": 1,
+					"label": "Найди и осмотри Камень Соглашения в погребе"
+				}
+			],
+			"rewards": {
+				"copper": 20,
+				"flags": [
+					"stone_found"
+				]
+			}
+		},
+		{
+			"id": "letters_from_aldous",
+			"title": "Письма Альдоуса",
+			"act": 2,
+			"prereq_flags": [
+				"stone_found"
+			],
+			"description": "Марен придержала последнее письмо — Альдоус велел ждать, пока ты «как следует осмотришь погреб». Она снова зайдёт; будь готов.",
+			"objectives": [
+				{
+					"type": "talk_to",
+					"target": "maren",
+					"count": 1,
+					"label": "Получи последнее письмо Альдоуса от Марен"
+				}
+			],
+			"rewards": {
+				"flags": [
+					"aldous_truth"
+				]
+			}
+		},
+		{
+			"id": "the_pale_guest",
+			"title": "Бледный гость",
+			"act": 2,
+			"prereq_flags": [
+				"aldous_truth"
+			],
+			"description": "В письме Альдоуса назван свидетель, подписавший Соглашение и не переставший его хранить: Весс. Письмо говорит лишь: «она приходит, когда свечи коптят».",
+			"objectives": [
+				{
+					"type": "talk_to",
+					"target": "vess",
+					"count": 1,
+					"label": "Поговори с Весс после заката"
+				}
+			],
+			"rewards": {
+				"flags": [
+					"met_vess"
+				]
+			}
+		},
+		{
+			"id": "dwarven_thirst",
+			"title": "Дварфийская жажда",
+			"act": 2,
+			"prereq_quests": [
+				"word_of_mouth"
+			],
+			"description": "Завоюй горную торговлю: дварфы платят ровно и пьют глубоко, но только там, где эль не разочаровывает.",
+			"objectives": [
+				{
+					"type": "reputation_reach",
+					"target": "dwarf",
+					"count": 60,
+					"label": "Достигни 60 репутации у дварфов"
+				}
+			],
+			"rewards": {
+				"copper": 40
+			}
+		},
+		{
+			"id": "elven_grace",
+			"title": "Эльфийская милость",
+			"act": 2,
+			"prereq_quests": [
+				"word_of_mouth"
+			],
+			"description": "Эльфы чаевые дают как лорды, а судят как судьи. Заслужи их уважение — и имя Флягона пойдёт по дальним дорогам.",
+			"objectives": [
+				{
+					"type": "reputation_reach",
+					"target": "elf",
+					"count": 60,
+					"label": "Достигни 60 репутации у эльфов"
+				}
+			],
+			"rewards": {
+				"copper": 40
+			}
+		},
+		{
+			"id": "green_peace",
+			"title": "Круг мира",
+			"act": 2,
+			"prereq_quests": [
+				"first_steps"
+			],
+			"description": "Кулаки — не единственный способ кончить драку. В следующий раз, когда вспыхнут нравы, поставь круг за счёт заведения и уговори их (G).",
+			"objectives": [
+				{
+					"type": "calm_brawl",
+					"count": 1,
+					"label": "Мирно закончи драку кругом за счёт заведения"
+				}
+			],
+			"rewards": {
+				"all_reputation": 3
+			}
+		},
+		{
+			"id": "iron_hand",
+			"title": "Железная рука",
+			"act": 2,
+			"prereq_quests": [
+				"first_steps"
+			],
+			"description": "Иногда зал уважает только твёрдую хватку. Разними две драки — своим толчком или плечами вышибалы.",
+			"objectives": [
+				{
+					"type": "end_brawls",
+					"count": 2,
+					"label": "Разними 2 драки"
+				}
+			],
+			"rewards": {
+				"copper": 30
+			}
+		},
+		{
+			"id": "boiling_point",
+			"title": "Точка кипения",
+			"act": 2,
+			"prereq_quests": [
+				"first_steps"
+			],
+			"description": "Каждый хозяин встречает ночь, когда весь зал скалит зубы. Когда напряжение закипит, верни зал к спокойствию.",
+			"objectives": [
+				{
+					"type": "tension_recover",
+					"count": 1,
+					"label": "Верни КРИТИЧНЫЙ зал к СПОКОЙСТВИЮ"
+				}
+			],
+			"rewards": {
+				"copper": 30,
+				"tension_relief": 10
+			}
+		},
+		{
+			"id": "mend_the_hall",
+			"title": "Почини зал",
+			"act": 2,
+			"prereq_quests": [
+				"open_the_books"
+			],
+			"description": "Разбитые табуреты рассказывают гостям одну историю: этот дом проигрывает. Оплати ущерб и сделай зал целым.",
+			"objectives": [
+				{
+					"type": "repair_furniture",
+					"count": 1,
+					"label": "Оплати ремонт мебели в Книге"
+				}
+			],
+			"rewards": {
+				"copper": 20
+			}
+		},
+		{
+			"id": "no_blood_tonight",
+			"title": "Сегодня без крови",
+			"act": 2,
+			"prereq_quests": [
+				"green_peace"
+			],
+			"description": "Пари Фенвика: даже Альдоус не держал полный день без единой драки. Докажи старому дварфу обратное — один день, ноль драк.",
+			"objectives": [
+				{
+					"type": "day_survived",
+					"count": 1,
+					"label": "Проведи полный день без единой драки"
+				}
+			],
+			"fail_on": {
+				"type": "brawl_started"
+			},
+			"rewards": {
+				"copper": 50,
+				"all_reputation": 2
+			}
+		},
+		{
+			"id": "rainy_day_fund",
+			"title": "Запас на чёрный день",
+			"act": 2,
+			"prereq_quests": [
+				"open_the_books"
+			],
+			"description": "Альдоус держал пятьсот меди за рыхлым кирпичом «на плохую зиму». Верни резерв Флягона к этой отметке.",
+			"objectives": [
+				{
+					"type": "funds_reach",
+					"count": 500,
+					"label": "Держи 500м в кассе таверны"
+				}
+			],
+			"rewards": {
+				"all_reputation": 2
+			}
+		},
+		{
+			"id": "the_accord_choice",
+			"title": "Что просит камень",
+			"act": 3,
+			"prereq_flags": [
+				"met_vess"
+			],
+			"description": "Камень Соглашения слабеет, и Весс предлагает тебе тот же выбор, что когда-то Альдоусу: влить волю в старое перемирие или дать ему угаснуть и сберечь монеты. Она услышит ответ, когда снова заговоришь.",
+			"objectives": [
+				{
+					"type": "flag_set",
+					"target": "accord_choice_made",
+					"count": 1,
+					"label": "Дай Весс свой ответ"
+				}
+			],
+			"rewards": {
+				"copper": 50
+			}
+		},
+		{
+			"id": "gathering_night",
+			"title": "Ночь сбора",
+			"act": 3,
+			"prereq_flags": [
+				"accord_choice_made"
+			],
+			"description": "Что бы ты ни выбрал, Флягон должен доказать, что держит мир, обещанный старым залом. Наполни комнату — пять гостей за столами сразу — и держи воздух лёгким.",
+			"objectives": [
+				{
+					"type": "gathering",
+					"count": 5,
+					"label": "Посади 5 гостей сразу при спокойном зале"
+				}
+			],
+			"rewards": {
+				"copper": 100,
+				"all_reputation": 5,
+				"flags": [
+					"story_complete"
+				]
+			}
+		},
+		{
+			"id": "keepers_legacy",
+			"title": "Наследие хозяина",
+			"act": 3,
+			"prereq_flags": [
+				"story_complete"
+			],
+			"description": "Зал выстоял. Письма отвечены, камень получил ответ, дорога снова знает имя Флягона. Осталось то, чего Альдоус хотел больше всего: полная касса и спокойное сердце.",
+			"objectives": [
+				{
+					"type": "funds_reach",
+					"count": 1000,
+					"label": "Накопи в кассе Флягона 1000м"
+				}
+			],
+			"rewards": {
+				"copper": 200,
+				"all_reputation": 5
+			}
+		}
+	]
+}

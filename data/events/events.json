@@ -1,0 +1,229 @@
+{
+	"events": [
+		{
+			"id": "traveling_minstrel",
+			"title": "Странствующий менестрель",
+			"text": "Пыльный менестрель играет три песни за ужин. Зал подпевает и забывает обиды.",
+			"kind": "flavor",
+			"weight": 3.0,
+			"cooldown_days": 1,
+			"effects": {
+				"tension": -8
+			}
+		},
+		{
+			"id": "cat_adopts_tavern",
+			"title": "Таверный кот",
+			"text": "Рыжий кот входит, осматривает очаг и занимает самый тёплый табурет, будто у него на дом купчая. Гости одобряют.",
+			"kind": "flavor",
+			"weight": 2.0,
+			"cooldown_days": 3,
+			"effects": {
+				"tension": -5,
+				"all_reputation": 1
+			}
+		},
+		{
+			"id": "spilled_cask",
+			"title": "Разбитая бочка",
+			"text": "Бочка срывается с клина в погребе и опустошается по камням. Запах чудесный. Убыток — нет.",
+			"kind": "economic",
+			"weight": 2.0,
+			"cooldown_days": 2,
+			"conditions": {
+				"min_stock": 3
+			},
+			"effects": {
+				"stock_loss": {
+					"item": "amber_ale",
+					"units": 2
+				},
+				"tension": 3
+			}
+		},
+		{
+			"id": "merchant_gratitude",
+			"title": "Благодарность купца",
+			"text": "Купец, чью ось ты позволил чинить во дворе в прошлом месяце, гасит старый счёт — с процентами.",
+			"kind": "economic",
+			"weight": 2.0,
+			"cooldown_days": 3,
+			"effects": {
+				"copper": 25
+			}
+		},
+		{
+			"id": "tax_collector",
+			"title": "Оценщик герцога",
+			"text": "Худой человек с толстой книгой считает твои трубы, бормочет «две» и предъявляет подать на месте.",
+			"kind": "economic",
+			"weight": 1.5,
+			"cooldown_days": 4,
+			"conditions": {
+				"min_funds": 80
+			},
+			"effects": {
+				"copper": -30,
+				"tension": 4
+			}
+		},
+		{
+			"id": "barrel_bargain",
+			"title": "Выгодная бочка",
+			"text": "Извозчик, недопродавший на перевале, предлагает бочку медовухи ниже себестоимости — вопросов не приветствует.",
+			"kind": "economic",
+			"weight": 2.0,
+			"cooldown_days": 3,
+			"effects": {
+				"stock_gain": {
+					"item": "blackroot_mead",
+					"units": 3
+				},
+				"copper": -8
+			}
+		},
+		{
+			"id": "old_feud_flares",
+			"title": "Старая вражда вспыхивает",
+			"text": "Две семьи, не говорившие поколение, садятся в пределах слышимости. Воздух натягивается, как тетива.",
+			"kind": "social",
+			"weight": 2.5,
+			"cooldown_days": 1,
+			"conditions": {
+				"min_patrons": 2
+			},
+			"effects": {
+				"tension": 12
+			}
+		},
+		{
+			"id": "dwarf_song_night",
+			"title": "Ночь дварфийских песен",
+			"text": "Каждый дварф в зале находит один и тот же низкий лад в один момент. Каменные песни делают стены толще, а ночь — безопаснее.",
+			"kind": "social",
+			"weight": 1.5,
+			"cooldown_days": 2,
+			"conditions": {
+				"race_present": "dwarf"
+			},
+			"effects": {
+				"tension": -10,
+				"reputation": {
+					"dwarf": 2
+				}
+			}
+		},
+		{
+			"id": "goblin_dice_ring",
+			"title": "Гоблинская кость",
+			"text": "Кто-то крутит поддельные кости под угловым столом. К моменту, как ты заметишь, три кошелька легче, а один нрав — нет.",
+			"kind": "social",
+			"weight": 1.5,
+			"cooldown_days": 2,
+			"conditions": {
+				"race_present": "goblin"
+			},
+			"effects": {
+				"tension": 8,
+				"copper": -10
+			}
+		},
+		{
+			"id": "sudden_storm",
+			"title": "Внезапная буря",
+			"text": "Дождь бьёт в ставни, как гравий. Все в миле от Флягона вдруг вспоминают, как любят тёплый очаг.",
+			"kind": "weather",
+			"weight": 2.5,
+			"cooldown_days": 1,
+			"effects": {
+				"tension": -4,
+				"all_reputation": 1
+			}
+		},
+		{
+			"id": "cold_snap",
+			"title": "Холодный удар",
+			"text": "Иней в малые часы. Очаг глотает дрова, кухня замедляется, и котёл так и не возвращается к кипению.",
+			"kind": "weather",
+			"weight": 2.0,
+			"cooldown_days": 2,
+			"conditions": {
+				"hours": [
+					22,
+					23,
+					0,
+					1,
+					2,
+					3,
+					4,
+					5
+				]
+			},
+			"effects": {
+				"copper": -8,
+				"tension": 3
+			}
+		},
+		{
+			"id": "midsummer_light",
+			"title": "Долгий свет середины лета",
+			"text": "Вечерний свет не уходит, золотя каждую кружку на стойке. Гости задерживаются, а задержавшиеся заказывают дважды.",
+			"kind": "weather",
+			"weight": 2.0,
+			"cooldown_days": 2,
+			"conditions": {
+				"hours": [
+					17,
+					18,
+					19,
+					20
+				]
+			},
+			"effects": {
+				"copper": 15,
+				"all_reputation": 1
+			}
+		},
+		{
+			"id": "aldous_cache",
+			"title": "Малый тайник Альдоуса",
+			"text": "Доска у очага прогибается под ногой. Под ней — жестяная банка монет и записка знакомой рукой: «На ночь, когда думаешь, что не сможешь. Сможешь.»",
+			"kind": "special",
+			"weight": 0.6,
+			"cooldown_days": 90,
+			"conditions": {
+				"min_act": 2
+			},
+			"effects": {
+				"copper": 60,
+				"tension": -10
+			}
+		},
+		{
+			"id": "white_stag",
+			"title": "Белый олень",
+			"text": "Белый олень стоит во дворе целую минуту, пар изо рта, смотрит на дверь. Старики говорят: он приходит только в дома, которым доверяет лес.",
+			"kind": "special",
+			"weight": 0.5,
+			"cooldown_days": 90,
+			"effects": {
+				"all_reputation": 3,
+				"tension": -12
+			}
+		},
+		{
+			"id": "accord_tremor",
+			"title": "Дрожь в камнях",
+			"text": "На одно биение все свечи склоняются в одну сторону, и камни погреба гудят, как ударенный колокол. То, что спит под Флягоном, спит неспокойно.",
+			"kind": "special",
+			"weight": 0.8,
+			"cooldown_days": 5,
+			"conditions": {
+				"min_act": 2
+			},
+			"effects": {
+				"tension": 10
+			}
+		}
+	]
+}
