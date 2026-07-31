@@ -160,9 +160,6 @@ func _load_catalogs() -> void:
 		var race: RaceData = resource as RaceData
 		if race != null and race.id != &"":
 			_races[race.id] = race
-	print("GameManager: loaded %d items, %d recipes, %d races" % [
-		_items.size(), _recipes.size(), _races.size(),
-	])
 
 
 func _load_resources_in(directory_path: String) -> Array[Resource]:

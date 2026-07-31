@@ -390,4 +390,3 @@ func _load_quests() -> void:
 			continue
 		_quests[quest.id] = quest
 		_quest_order.append(quest.id)
-	print("QuestManager: loaded %d quests" % _quests.size())

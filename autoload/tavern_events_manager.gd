@@ -182,4 +182,3 @@ func _load_events() -> void:
 			(event_source as Dictionary).get("id", "")
 		) != "":
 			_events.append(event_source)
-	print("TavernEventsManager: loaded %d events" % _events.size())

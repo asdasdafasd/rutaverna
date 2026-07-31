@@ -121,4 +121,3 @@ func _load_catalog() -> void:
 		) as UpgradeData
 		if upgrade != null and upgrade.id != &"":
 			_catalog[upgrade.id] = upgrade
-	print("UpgradeManager: loaded %d upgrades" % _catalog.size())
