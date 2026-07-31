@@ -158,7 +158,7 @@ func _build_controls() -> void:
 	back.pivot_offset = Vector2(236, 21)
 	back.mouse_entered.connect(
 		func() -> void:
-			AudioManager.play_cue(&"ui_click", -14.0)
+			AudioManager.play_cue(&"ui_hover", -10.0)
 			var tween: Tween = back.create_tween()
 			tween.tween_property(back, "scale", Vector2(1.05, 1.05), 0.1)
 	)
@@ -195,7 +195,7 @@ func _build_secret_menu() -> void:
 	back.pivot_offset = Vector2(236, 21)
 	back.mouse_entered.connect(
 		func() -> void:
-			AudioManager.play_cue(&"ui_click", -14.0)
+			AudioManager.play_cue(&"ui_hover", -10.0)
 			var tween: Tween = back.create_tween()
 			tween.tween_property(back, "scale", Vector2(1.05, 1.05), 0.1)
 	)
@@ -247,7 +247,7 @@ func _add_language_button(label_text: String, lang_id: int) -> void:
 	button.pivot_offset = Vector2(236, 20)
 	button.mouse_entered.connect(
 		func() -> void:
-			AudioManager.play_cue(&"ui_click", -14.0)
+			AudioManager.play_cue(&"ui_hover", -10.0)
 			var tween: Tween = button.create_tween()
 			tween.tween_property(button, "scale", Vector2(1.05, 1.05), 0.1)
 	)
@@ -319,6 +319,9 @@ func _add_toggle(label_text: String, initial: bool, on_change: Callable) -> void
 	row.add_child(label)
 	var check: CheckButton = CheckButton.new()
 	check.button_pressed = initial
-	check.toggled.connect(on_change)
+	check.toggled.connect(func(pressed: bool) -> void:
+		AudioManager.play_cue(&"ui_toggle", -8.0)
+		on_change.call(pressed)
+	)
 	row.add_child(check)
 	_column.add_child(row)

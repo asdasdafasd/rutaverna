@@ -22,6 +22,8 @@ const CUE_COOLDOWN_SECONDS: float = 0.06
 
 const STREAMS: Dictionary[StringName, String] = {
 	&"ui_click": "res://assets/audio/ui_click.wav",
+	&"ui_hover": "res://assets/audio/external/ui_hover.wav",
+	&"ui_toggle": "res://assets/audio/external/ui_toggle.wav",
 	&"interact": "res://assets/audio/interact_thunk.wav",
 	&"door": "res://assets/audio/door_creak.wav",
 	&"coin": "res://assets/audio/coin_pay.wav",

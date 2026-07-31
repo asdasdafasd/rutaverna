@@ -176,7 +176,7 @@ func _add_button(text: String, handler: Callable) -> void:
 	# Premium visual/audio hover effects (Requirement 5)
 	button.pivot_offset = Vector2(200, 22)
 	button.mouse_entered.connect(func() -> void:
-		AudioManager.play_cue(&"ui_click", -14.0)
+		AudioManager.play_cue(&"ui_hover", -10.0)
 		var tween: Tween = button.create_tween()
 		tween.tween_property(button, "scale", Vector2(1.05, 1.05), 0.1)
 	)
