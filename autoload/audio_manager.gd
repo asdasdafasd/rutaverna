@@ -11,6 +11,7 @@ extends Node
 const BUS_MUSIC: StringName = &"Music"
 const BUS_AMBIENT: StringName = &"Ambient"
 const BUS_SFX: StringName = &"Sfx"
+const BUS_VOICE: StringName = &"Voice"
 
 const MUSIC_FADE_SECONDS: float = 2.5
 const NIGHT_FROM_HOUR: int = 20
@@ -43,6 +44,7 @@ var _music_night: AudioStreamPlayer = null
 var _music_tween: Tween = null
 var _night_active: bool = false
 var _last_cue_ms: Dictionary[StringName, int] = {}
+var _voice_player: AudioStreamPlayer = null
 
 
 func _ready() -> void:
@@ -78,11 +80,45 @@ func play_cue(cue: StringName, volume_db: float = 0.0) -> void:
 	_sfx_players[0].play()
 
 
+## Plays a recorded dialogue line on the dedicated Voice bus, replacing
+## anything currently speaking. No-ops (and stops any current line) when
+## [code]SettingsManager.voice_enabled[/code] is off. Returns the stream's
+## length in seconds (0.0 when nothing plays), which [DialoguePanel] uses to
+## pace the typewriter reveal so text never outruns the spoken line.
+func play_voice_line(stream: AudioStream) -> float:
+	stop_voice_line()
+	if stream == null or not SettingsManager.voice_enabled:
+		return 0.0
+	_voice_player.stream = stream
+	_voice_player.play()
+	return stream.get_length()
+
+
+## Stops whatever dialogue line is currently speaking, if any.
+func stop_voice_line() -> void:
+	if _voice_player.playing:
+		_voice_player.stop()
+
+
+## True while a recorded dialogue line is actively speaking.
+func is_voice_playing() -> bool:
+	return _voice_player.playing
+
+
+## Seconds into the currently speaking line (0.0 when nothing plays).
+## [DialoguePanel] uses this as the authoritative clock for its typewriter
+## reveal so the on-screen text can never race ahead of the actual audio.
+func voice_playback_position() -> float:
+	if not _voice_player.playing:
+		return 0.0
+	return _voice_player.get_playback_position()
+
+
 # --- Setup -------------------------------------------------------------------
 
 
 func _create_buses() -> void:
-	for bus_name: StringName in [BUS_MUSIC, BUS_AMBIENT, BUS_SFX]:
+	for bus_name: StringName in [BUS_MUSIC, BUS_AMBIENT, BUS_SFX, BUS_VOICE]:
 		if AudioServer.get_bus_index(bus_name) == -1:
 			var index: int = AudioServer.bus_count
 			AudioServer.add_bus(index)
@@ -110,6 +146,10 @@ func _create_players() -> void:
 	_music_day = _make_loop_player("MusicDay", MUSIC_DAY_PATH, BUS_MUSIC)
 	_music_night = _make_loop_player("MusicNight", MUSIC_NIGHT_PATH, BUS_MUSIC)
 	_ambient_player.play()
+	_voice_player = AudioStreamPlayer.new()
+	_voice_player.name = "VoiceLine"
+	_voice_player.bus = BUS_VOICE
+	add_child(_voice_player)
 
 
 func _make_loop_player(
@@ -147,7 +187,10 @@ func _apply_volumes() -> void:
 	_set_bus_volume(BUS_MUSIC, SettingsManager.music_volume)
 	_set_bus_volume(BUS_AMBIENT, SettingsManager.ambient_volume)
 	_set_bus_volume(BUS_SFX, SettingsManager.sfx_volume)
+	_set_bus_volume(BUS_VOICE, SettingsManager.voice_volume)
 	_set_bus_volume(&"Master", SettingsManager.master_volume)
+	if not SettingsManager.voice_enabled:
+		stop_voice_line()
 
 
 func _set_bus_volume(bus_name: StringName, linear: float) -> void:

@@ -134,6 +134,19 @@ func _build_controls() -> void:
 		SettingsManager.sfx_volume,
 		func(value: float) -> void: SettingsManager.sfx_volume = value
 	)
+	_add_slider(
+		StringUtils.secret_translate("Озвучка диалогов"),
+		0.0,
+		1.0,
+		0.05,
+		SettingsManager.voice_volume,
+		func(value: float) -> void: SettingsManager.voice_volume = value
+	)
+	_add_toggle(
+		StringUtils.secret_translate("Голос в диалогах"),
+		SettingsManager.voice_enabled,
+		func(pressed: bool) -> void: SettingsManager.voice_enabled = pressed
+	)
 
 	var back: Button = Button.new()
 	back.name = "BackButton"

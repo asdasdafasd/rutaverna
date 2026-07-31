@@ -27,14 +27,24 @@ static func ambient_line(character_id: StringName) -> String:
 ## The highest-priority stage whose flag conditions currently hold.
 ## Returns an empty Dictionary when the character has no matching stage.
 static func stage_for(character_id: StringName) -> Dictionary:
+	return stage_lookup_for(character_id).get("stage", {})
+
+
+## Same as [method stage_for] but also reports the stage's position in the
+## character's stage list, which [DialogueVoice] needs to resolve the
+## recorded voice-over file for each page (keys are
+## "<character>_s<stage_index>_p<page_index>").
+static func stage_lookup_for(character_id: StringName) -> Dictionary:
 	_ensure_loaded()
 	var character: Dictionary = _data.get(String(character_id), {})
-	for stage_source: Variant in character.get("stages", []):
+	var stages: Array = character.get("stages", [])
+	for index: int in stages.size():
+		var stage_source: Variant = stages[index]
 		if not stage_source is Dictionary:
 			continue
 		var stage: Dictionary = stage_source
 		if _stage_matches(stage):
-			return stage
+			return {"index": index, "stage": stage}
 	return {}
 
 

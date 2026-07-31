@@ -37,6 +37,24 @@ static func format_day_clock(day: int, hour: int, minute: int) -> String:
 	return "День %d — %s" % [day, format_clock(hour, minute)]
 
 
+## Applies every entry in [param replacements] to [param text], longest keys
+## first. Godot [Dictionary] preserves insertion order rather than key
+## length, so applying entries in declaration order lets a short key (e.g.
+## "монет") consume part of a longer, more specific key (e.g. "Не хватает
+## монет на дозаказ.") before the longer entry ever gets a chance to match.
+## Sorting by descending key length guarantees the more specific phrase
+## always wins, regardless of where it was declared in the table.
+static func _apply_replacements_longest_first(
+	text: String, replacements: Dictionary
+) -> String:
+	var keys: Array = replacements.keys()
+	keys.sort_custom(func(a: String, b: String) -> bool: return a.length() > b.length())
+	var current_text: String = text
+	for key: String in keys:
+		current_text = current_text.replace(key, replacements[key])
+	return current_text
+
+
 ## Automatically translates / replaces words into secret languages (Requirement 13)
 static func secret_translate(text: String) -> String:
 	var lang: int = SettingsManager.secret_language
@@ -86,10 +104,10 @@ static func secret_translate(text: String) -> String:
 			"персонала": "рабов",
 			"персоналу": "рабам",
 			"Персонал": "Рабсила",
-			"монет": "shekeli",
+			"монет": "бабла",
 			"монеты": "бабки",
 			"монетами": "бабосами",
-			"монетка": "грош",
+			"монетка": "медяк",
 			"касса": "общак",
 			"кассе": "общаке",
 			"кассу": "общак",
@@ -151,6 +169,8 @@ static func secret_translate(text: String) -> String:
 			"Музыка": "Кабацкий музон",
 			"Атмосфера": "Пердёж и гул",
 			"Эффекты": "Звуки махача",
+			"Озвучка диалогов": "Голоса собутыльников",
+			"Голос в диалогах": "Болтовня вслух",
 			"Обзор": "Че каво",
 			"Меню и запасы": "Сивуха и хавчик",
 			"Квесты": "Предъявы",
@@ -190,10 +210,23 @@ static func secret_translate(text: String) -> String:
 			"Холод не обида. Холод — память.": "Холод — х**ня, держи водяру.",
 			"любая клавиша — пропустить": "тыкни любую кнопку чтоб скипнуть эту х**ню",
 			"таверна с долгой памятью": "гадюшник с вечным похмельем",
+			"Дороги": "Колдобины",
+			"дороги": "колдобины",
+			"письмо": "малява",
+			"письме": "маляве",
+			"внук": "балбес",
+			"хранительница": "чертовка",
+			"вожди": "барыги",
+			"народов": "жлобья",
+			"тайна": "движуха",
+			"судьба": "фарт",
+			"мир": "перемирие без палева",
+			"война": "бойня",
+			"наследник": "молокосос",
+			"дед мой": "старый хрыч",
+			"почерком": "каракулями",
 		}
-		var current_text: String = text
-		for key in replacements:
-			current_text = current_text.replace(key, replacements[key])
+		var current_text: String = _apply_replacements_longest_first(text, replacements)
 		return current_text
 
 	elif lang == SettingsManager.SecretLanguage.MURINSKY:
@@ -304,6 +337,8 @@ static func secret_translate(text: String) -> String:
 			"Музыка": "музыкальность",
 			"Атмосфера": "атмосферность",
 			"Эффекты": "эффектность",
+			"Озвучка диалогов": "озвучкость диалогости",
+			"Голос в диалогах": "голосость в диалогости",
 			"Обзор": "обзорость",
 			"Меню и запасы": "менюность и запасости",
 			"Квесты": "предъявоность",
@@ -359,11 +394,23 @@ static func secret_translate(text: String) -> String:
 			"сын": "сыр",
 			"кто": "кьо",
 			"это": "этость",
-			"учитель": "учиха"
+			"учитель": "учиха",
+			"привет": "дарова боровы",
+			"Привет": "Дарова, боровы",
+			"здравствуй": "дарова",
+			"хорошо": "ам-ам-ам зашибись",
+			"плохо": "плаки-плаки",
+			"грустно": "плаки-плаки",
+			"обидно": "ну шо ты, плаки-плаки?",
+			"письмо": "малявость",
+			"внук": "боровость",
+			"дед мой": "дод-легенда",
+			"тайна": "движ ч:",
+			"судьба": "фартовость",
+			"кровь": "краснота ч:",
+			"наследник": "боровчик",
 		}
-		var current_text: String = text
-		for key in replacements:
-			current_text = current_text.replace(key, replacements[key])
+		var current_text: String = _apply_replacements_longest_first(text, replacements)
 
 		# Add meme suffixes for longer dialogues
 		if text.length() > 20 and randf() < 0.35:
@@ -486,6 +533,8 @@ static func secret_translate(text: String) -> String:
 			"Музыка": "Масонский напев",
 			"Атмосфера": "Шепот заговорщиков",
 			"Эффекты": "Шорохи рептилоидов",
+			"Озвучка диалогов": "Голоса из бункера ложи",
+			"Голос в диалогах": "Шёпот раввинов",
 			"Обзор": "Книга контроля ложи",
 			"Меню и запасы": "Кашрут и гешефты",
 			"Квесты": "Тайные миссии",
@@ -534,11 +583,23 @@ static func secret_translate(text: String) -> String:
 			"сын": "наш талантливый мальчик",
 			"жена": "наша Сарочка",
 			"это": "этот тайный план",
-			"учитель": "уважаемый раввин"
+			"учитель": "уважаемый раввин",
+			"хорошо": "цимес",
+			"Хорошо": "Цимес",
+			"отлично": "полный цимес",
+			"плохо": "мешугас какой-то",
+			"глупость": "мешугас",
+			"невезение": "шлемазлство",
+			"неудачник": "шлемазл",
+			"быстро": "бекицер",
+			"внук": "внучек-шлемазл",
+			"письмо": "малява от ребе",
+			"тайна": "секретный гешефт",
+			"судьба": "мазл",
+			"удача": "мазл",
+			"наследник": "наш будущий партнёр",
 		}
-		var current_text: String = text
-		for key in replacements:
-			current_text = current_text.replace(key, replacements[key])
+		var current_text: String = _apply_replacements_longest_first(text, replacements)
 		return current_text
 
 	elif lang == SettingsManager.SecretLanguage.ROVNY:
@@ -648,6 +709,8 @@ static func secret_translate(text: String) -> String:
 			"Музыка": "Шансончик",
 			"Атмосфера": "Шум двора",
 			"Эффекты": "Шорохи",
+			"Озвучка диалогов": "Базар голда",
+			"Голос в диалогах": "Базарить вслух",
 			"Обзор": "Расклад",
 			"Меню и запасы": "Пойло и затарка",
 			"Квесты": "Делюги",
@@ -695,11 +758,21 @@ static func secret_translate(text: String) -> String:
 			"учитель": "старший пацан",
 			"это": "эта тема",
 			"друг.": "коч братан.",
-			"друг": "коч братан"
+			"друг": "коч братан",
+			"здравствуй": "здарова",
+			"привет": "здарова",
+			"разговор": "базар",
+			"честно": "отвечаю",
+			"правда": "отвечаю",
+			"проблема": "попадалово",
+			"помощь": "маза",
+			"письмо": "малява",
+			"внук": "малой",
+			"тайна": "движуха",
+			"судьба": "фарт",
+			"наследник": "молодой",
 		}
-		var current_text: String = text
-		for key in replacements:
-			current_text = current_text.replace(key, replacements[key])
+		var current_text: String = _apply_replacements_longest_first(text, replacements)
 		return current_text
 
 	return text

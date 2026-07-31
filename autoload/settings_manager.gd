@@ -20,6 +20,8 @@ const DEFAULT_MASTER_VOLUME: float = 1.0
 const DEFAULT_MUSIC_VOLUME: float = 0.7
 const DEFAULT_AMBIENT_VOLUME: float = 0.8
 const DEFAULT_SFX_VOLUME: float = 0.9
+const DEFAULT_VOICE_VOLUME: float = 1.0
+const DEFAULT_VOICE_ENABLED: bool = true
 
 const MIN_MOUSE_SENSITIVITY: float = 0.01
 const MAX_MOUSE_SENSITIVITY: float = 0.5
@@ -77,6 +79,18 @@ var sfx_volume: float = DEFAULT_SFX_VOLUME:
 		sfx_volume = clampf(value, 0.0, 1.0)
 		_persist()
 
+## Volume of spoken dialogue lines, independent of the Sfx bus.
+var voice_volume: float = DEFAULT_VOICE_VOLUME:
+	set(value):
+		voice_volume = clampf(value, 0.0, 1.0)
+		_persist()
+
+## Toggle for spoken dialogue playback (dialogue remains readable when off).
+var voice_enabled: bool = DEFAULT_VOICE_ENABLED:
+	set(value):
+		voice_enabled = value
+		_persist()
+
 var secret_language: int = SecretLanguage.ORIGINAL:
 	set(value):
 		secret_language = value
@@ -119,6 +133,12 @@ func _load_from_disk() -> void:
 	sfx_volume = float(
 		config.get_value(SECTION_AUDIO, "sfx_volume", DEFAULT_SFX_VOLUME)
 	)
+	voice_volume = float(
+		config.get_value(SECTION_AUDIO, "voice_volume", DEFAULT_VOICE_VOLUME)
+	)
+	voice_enabled = bool(
+		config.get_value(SECTION_AUDIO, "voice_enabled", DEFAULT_VOICE_ENABLED)
+	)
 	secret_language = int(
 		config.get_value("secret", "secret_language", SecretLanguage.ORIGINAL)
 	)
@@ -143,6 +163,8 @@ func _write_to_disk() -> void:
 	config.set_value(SECTION_AUDIO, "music_volume", music_volume)
 	config.set_value(SECTION_AUDIO, "ambient_volume", ambient_volume)
 	config.set_value(SECTION_AUDIO, "sfx_volume", sfx_volume)
+	config.set_value(SECTION_AUDIO, "voice_volume", voice_volume)
+	config.set_value(SECTION_AUDIO, "voice_enabled", voice_enabled)
 	config.set_value("secret", "secret_language", secret_language)
 	var error: Error = config.save(SETTINGS_PATH)
 	if error != OK:
